@@ -1,0 +1,27 @@
+const {chromium}=require('@playwright/test'),fs=require('node:fs'),path=require('node:path'), {pathToFileURL}=require('node:url')
+const folder='evidence/v22/before'
+if(fs.existsSync(folder)&&fs.readdirSync(folder).length)throw Error('Baseline already saved. Keep the original screenshots.')
+fs.mkdirSync(folder,{recursive:true})
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome',headless:true})
+try{
+ const p=await browser.newPage({viewport:{width:1366,height:768}})
+ p.setDefaultTimeout(6000)
+ await p.goto(pathToFileURL(path.resolve('../planning/v2.2/LUYEN_TRINH_BAY.html')).href)
+ await p.click('#reveal');await p.click('#next');await p.click('[data-mode=pooled]')
+ console.log('Rehearsal',await p.locator('.big').innerText())
+ await p.goto('http://127.0.0.1:8765/')
+ await p.waitForSelector('main canvas');await p.waitForTimeout(450)
+ await p.screenshot({path:folder+'/overview.png'})
+ await p.getByTestId('open-replay').click()
+ await p.waitForSelector('[data-testid=future-now]');await p.waitForTimeout(400)
+ await p.screenshot({path:folder+'/replay.png'})
+ const before=await p.locator('main').innerText()
+ await p.getByLabel('Bộ nhận dạng').selectOption('ET-hold')
+ await p.getByTestId('nav-recognition').click()
+ const after=await p.getByLabel('Bộ nhận dạng').inputValue()
+ console.log(before.slice(0,700),'ET-hold =>',after)
+ fs.writeFileSync(folder+'/baseline.json',JSON.stringify({before,after},null,2))
+ await p.screenshot({path:folder+'/recognition.png'})
+}finally{await browser.close()}
+})()

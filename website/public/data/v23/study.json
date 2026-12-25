@@ -1,0 +1,208 @@
+{
+  "version": "2.3",
+  "base_run": "qmv1",
+  "run_id": "qm21",
+  "exploratory": true,
+  "rows": [
+    {
+      "driver": "All",
+      "baseline": {
+        "support": 226,
+        "detected": 119,
+        "missed": 107,
+        "false_alarms": 297,
+        "macro_f1": 0.4269523505262308,
+        "precision": 0.2860576923076923,
+        "recall": 0.5265486725663717
+      },
+      "tuned": {
+        "support": 226,
+        "detected": 118,
+        "missed": 108,
+        "false_alarms": 284,
+        "macro_f1": 0.42890521247909275,
+        "precision": 0.2935323383084577,
+        "recall": 0.5221238938053098
+      },
+      "xgb": {
+        "support": 226,
+        "detected": 132,
+        "missed": 94,
+        "false_alarms": 561,
+        "macro_f1": 0.3322018374558918,
+        "precision": 0.19047619047619047,
+        "recall": 0.584070796460177
+      }
+    },
+    {
+      "driver": "D1",
+      "baseline": {
+        "support": 59,
+        "detected": 31,
+        "missed": 28,
+        "false_alarms": 38,
+        "macro_f1": 0.5420875420875421,
+        "precision": 0.4492753623188406,
+        "recall": 0.5254237288135594
+      },
+      "tuned": {
+        "support": 59,
+        "detected": 30,
+        "missed": 29,
+        "false_alarms": 31,
+        "macro_f1": 0.5370370370370371,
+        "precision": 0.4918032786885246,
+        "recall": 0.5084745762711864
+      },
+      "xgb": {
+        "support": 59,
+        "detected": 34,
+        "missed": 25,
+        "false_alarms": 56,
+        "macro_f1": 0.4546744036105738,
+        "precision": 0.37777777777777777,
+        "recall": 0.576271186440678
+      },
+      "validation_driver": "D2",
+      "base_threshold": 0.55,
+      "accel_threshold": 0.65,
+      "threshold": 0.6
+    },
+    {
+      "driver": "D2",
+      "baseline": {
+        "support": 115,
+        "detected": 52,
+        "missed": 63,
+        "false_alarms": 194,
+        "macro_f1": 0.30843931775608796,
+        "precision": 0.21138211382113822,
+        "recall": 0.45217391304347826
+      },
+      "tuned": {
+        "support": 115,
+        "detected": 52,
+        "missed": 63,
+        "false_alarms": 194,
+        "macro_f1": 0.30843931775608796,
+        "precision": 0.21138211382113822,
+        "recall": 0.45217391304347826
+      },
+      "xgb": {
+        "support": 115,
+        "detected": 57,
+        "missed": 58,
+        "false_alarms": 361,
+        "macro_f1": 0.2541262126582084,
+        "precision": 0.13636363636363635,
+        "recall": 0.4956521739130435
+      },
+      "validation_driver": "D3",
+      "base_threshold": 0.55,
+      "accel_threshold": 0.55,
+      "threshold": 0.6
+    },
+    {
+      "driver": "D3",
+      "baseline": {
+        "support": 20,
+        "detected": 18,
+        "missed": 2,
+        "false_alarms": 38,
+        "macro_f1": 0.42824074074074076,
+        "precision": 0.32142857142857145,
+        "recall": 0.9
+      },
+      "tuned": {
+        "support": 20,
+        "detected": 18,
+        "missed": 2,
+        "false_alarms": 32,
+        "macro_f1": 0.44305555555555554,
+        "precision": 0.36,
+        "recall": 0.9
+      },
+      "xgb": {
+        "support": 20,
+        "detected": 18,
+        "missed": 2,
+        "false_alarms": 84,
+        "macro_f1": 0.255503144654088,
+        "precision": 0.17647058823529413,
+        "recall": 0.9
+      },
+      "validation_driver": "D4",
+      "base_threshold": 0.55,
+      "accel_threshold": 0.6,
+      "threshold": 0.6
+    },
+    {
+      "driver": "D4",
+      "baseline": {
+        "support": 11,
+        "detected": 3,
+        "missed": 8,
+        "false_alarms": 3,
+        "macro_f1": 0.3333333333333333,
+        "precision": 0.5,
+        "recall": 0.2727272727272727
+      },
+      "tuned": {
+        "support": 11,
+        "detected": 3,
+        "missed": 8,
+        "false_alarms": 3,
+        "macro_f1": 0.3333333333333333,
+        "precision": 0.5,
+        "recall": 0.2727272727272727
+      },
+      "xgb": {
+        "support": 11,
+        "detected": 7,
+        "missed": 4,
+        "false_alarms": 29,
+        "macro_f1": 0.20833333333333334,
+        "precision": 0.19444444444444445,
+        "recall": 0.6363636363636364
+      },
+      "validation_driver": "D5",
+      "base_threshold": 0.6,
+      "accel_threshold": 0.6,
+      "threshold": 0.6
+    },
+    {
+      "driver": "D5",
+      "baseline": {
+        "support": 21,
+        "detected": 15,
+        "missed": 6,
+        "false_alarms": 24,
+        "macro_f1": 0.5226608187134503,
+        "precision": 0.38461538461538464,
+        "recall": 0.7142857142857143
+      },
+      "tuned": {
+        "support": 21,
+        "detected": 15,
+        "missed": 6,
+        "false_alarms": 24,
+        "macro_f1": 0.5226608187134503,
+        "precision": 0.38461538461538464,
+        "recall": 0.7142857142857143
+      },
+      "xgb": {
+        "support": 21,
+        "detected": 16,
+        "missed": 5,
+        "false_alarms": 31,
+        "macro_f1": 0.4883720930232558,
+        "precision": 0.3404255319148936,
+        "recall": 0.7619047619047619
+      },
+      "validation_driver": "D1",
+      "base_threshold": 0.5,
+      "accel_threshold": 0.5,
+      "threshold": 0.6
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+* -text
+*.parquet binary
+website/dist*/** linguist-generated=true
+website/public/data/** linguist-generated=true
+TRINH_BAY_V24.html linguist-generated=true
+results/** linguist-generated=true

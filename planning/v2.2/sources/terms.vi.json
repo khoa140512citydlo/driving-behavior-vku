@@ -1,0 +1,362 @@
+[
+  {
+    "id": "axis",
+    "group": "Dữ liệu và thời gian",
+    "name": "Trục đo của điện thoại (X, Y, Z)",
+    "meaning": "Điện thoại ghi gia tốc và vận tốc góc trên ba trục, tạo thành sáu kênh tín hiệu.",
+    "how": "Đọc gia tốc theo m/s² và vận tốc góc theo rad/s. Đích dự báo là gia tốc X sau lọc.",
+    "example": "Ở giây 246,7 của chuyến 46680, gia tốc X là −2,2885 m/s².",
+    "caution": "Gia tốc còn chịu ảnh hưởng của trọng lực và hướng đặt điện thoại. Một giá trị X âm chưa đủ để kết luận xe đang phanh."
+  },
+  {
+    "id": "hz",
+    "group": "Dữ liệu và thời gian",
+    "name": "Tần số lấy mẫu (Hz)",
+    "meaning": "Tần số lấy mẫu cho biết số lần ghi giá trị trong một giây.",
+    "how": "Khoảng cách giữa hai mốc đều nhau bằng 1 chia cho tần số lấy mẫu.",
+    "example": "Trên lưới 10 Hz của dự án, hai mốc liền nhau cách 0,1 giây. Một giây có 10 bước.",
+    "caution": "10 Hz là tần số sau xử lý. Hai cảm biến gốc có thể ghi ở những thời điểm khác nhau."
+  },
+  {
+    "id": "filter",
+    "group": "Dữ liệu và thời gian",
+    "name": "Lọc thông thấp nhân quả",
+    "meaning": "Bộ lọc làm yếu dao động nhanh, chỉ dùng dữ liệu đã đến tại thời điểm tính.",
+    "how": "Dự án lấy mẫu gần nhất đã đến trên lưới 500 Hz, lọc Butterworth bậc 6 với tần số cắt 3 Hz, rồi lấy mẫu ở 10 Hz.",
+    "example": "Ở tần số 1 Hz, bộ lọc có độ trễ nhóm khoảng 0,21 giây.",
+    "caution": "Độ trễ phụ thuộc tần số. Không thể dịch mọi điểm lùi 0,21 giây để khôi phục tín hiệu gốc."
+  },
+  {
+    "id": "label",
+    "group": "Dữ liệu và thời gian",
+    "name": "Nhãn tham chiếu và nền",
+    "meaning": "Nhãn cho biết hành vi mà bộ dữ liệu ghi nhận tại một mốc.",
+    "how": "Mã 1 là tăng tốc, 2 là phanh, 3 là vào cua. Mã 0 là nền khi event ghi None và driving_behaviour ghi normal. Mã −1 là chưa rõ.",
+    "example": "Trong 80 chuyến có tín hiệu, 12 chuyến có chú thích, gồm 63 lần tăng tốc, 136 lần phanh và 27 lần vào cua.",
+    "caution": "Mốc chưa rõ vẫn có thể dùng để dự báo tín hiệu. Không gán mốc này thành nền khi chấm nhận dạng."
+  },
+  {
+    "id": "window",
+    "group": "Dữ liệu và thời gian",
+    "name": "Cửa sổ trượt và bước trượt",
+    "meaning": "Cửa sổ là nhóm mẫu liên tiếp để mô hình đưa ra một kết quả. Bước trượt là khoảng cách giữa hai lần tính.",
+    "how": "Nhận dạng dùng 20 mẫu trong 2 giây, dịch 2 mẫu mỗi lần và chấm theo nhãn ở cuối cửa sổ. Dự báo chính dùng lịch sử 50 mẫu.",
+    "example": "Hai cửa sổ nhận dạng liền nhau dùng chung 18 trong 20 mẫu.",
+    "caution": "40.130 cửa sổ có nhãn không tương ứng với 40.130 lần lái xe độc lập. Cửa sổ không được vượt qua chỗ mất mẫu hoặc đổi chuyến."
+  },
+  {
+    "id": "event",
+    "group": "Dữ liệu và thời gian",
+    "name": "Sự kiện và cách đếm (TP, FP, FN)",
+    "meaning": "Một sự kiện là một đoạn liên tiếp cùng hành vi. Nhiều cửa sổ có thể thuộc cùng một lần phanh.",
+    "how": "Một cặp ghép thành công là một lần nhận đúng (TP). Đoạn dự đoán không ghép được là báo nhầm (FP). Đoạn thật không ghép được là bỏ sót (FN).",
+    "example": "RF nhận đúng 45 trong 226 sự kiện, bỏ sót 181 và báo nhầm 169 lần.",
+    "caution": "Một cửa sổ đúng chưa đủ để tính đúng cả đoạn. Nền không thuộc ba lớp sự kiện cần phát hiện."
+  },
+  {
+    "id": "horizon",
+    "group": "Dữ liệu và thời gian",
+    "name": "Khoảng dự báo và thời điểm đích",
+    "meaning": "Khoảng dự báo là thời gian từ khi phát dự báo đến khi có thể kiểm tra kết quả.",
+    "how": "Cộng 5, 10 hoặc 20 bước vào mốc phát để đến đích sau 0,5, 1 hoặc 2 giây. So dự báo với số đo đúng tại đích.",
+    "example": "Chuyến 46680, LSTM sáu kênh seed 42 dự báo ở giây 246,7 cho giây 247,7. Dự báo là −1,8710 và số đo là −0,0951 m/s².",
+    "caution": "Sai số đến hạn trên màn hình Phát lại thuộc dự báo phát trước đó. Dự báo vừa phát cần chờ đến đích mới chấm được."
+  },
+  {
+    "id": "rolling",
+    "group": "Phân tích chuỗi",
+    "name": "Trung bình và độ lệch chuẩn trượt",
+    "meaning": "Trung bình cho thấy mức tín hiệu gần đây. Độ lệch chuẩn cho thấy mức dao động quanh trung bình đó.",
+    "how": "Mỗi giây tính lại hai đại lượng trên 100 mẫu gia tốc X gần nhất, tương ứng 10 giây. Cả hai cùng đơn vị m/s².",
+    "example": "Ở cửa sổ đầu của đoạn 46680 thuộc lượt huấn luyện 2, trung bình là −0,0438 và độ lệch chuẩn là 0,0194 m/s².",
+    "caution": "Độ lệch chuẩn nhỏ cho thấy ít dao động trong cửa sổ đó. Chưa thể kết luận xe đứng yên."
+  },
+  {
+    "id": "stationarity",
+    "group": "Phân tích chuỗi",
+    "name": "Tính dừng của chuỗi",
+    "meaning": "Một chuỗi dừng yếu có trung bình và phương sai ổn định, còn hiệp phương sai chỉ phụ thuộc khoảng cách thời gian.",
+    "how": "Xem đồ thị trượt rồi đối chiếu kiểm định ADF và KPSS trên từng đoạn liên tục.",
+    "example": "Trên đoạn 46680 trong tập học lượt 2, ADF cho p < 0,0001 và KPSS cho p ≥ 0,10. Hai kết quả phù hợp với giả thuyết dừng quanh một mức cố định.",
+    "caution": "Kiểm định trên một đoạn chưa chứng minh mọi hành trình đều có cùng đặc tính."
+  },
+  {
+    "id": "difference",
+    "group": "Phân tích chuỗi",
+    "name": "Sai phân bậc một",
+    "meaning": "Sai phân biểu thị lượng thay đổi của tín hiệu so với mốc liền trước.",
+    "how": "Lấy X hiện tại trừ X trước đó trên cùng đoạn liên tục. Đơn vị vẫn là m/s².",
+    "example": "Từ giây 246,6 đến 246,7 ở chuyến 46680, X tăng từ −4,0940 lên −2,2885 m/s². Sai phân bằng +1,8055 m/s².",
+    "caution": "Chưa chia cho thời gian nên giá trị này không phải tốc độ biến thiên của gia tốc."
+  },
+  {
+    "id": "acf",
+    "group": "Phân tích chuỗi",
+    "name": "Tự tương quan (ACF)",
+    "meaning": "ACF đo mức liên hệ tuyến tính giữa tín hiệu và chính nó ở một độ trễ.",
+    "how": "Hệ số gần +1 biểu thị biến thiên cùng chiều, gần −1 biểu thị ngược chiều. Một bước trễ bằng 0,1 giây.",
+    "example": "Đoạn 46680 trong tập học lượt 2 có ACF bằng 0,9552 ở trễ 1 và 0,8759 ở trễ 2.",
+    "caution": "Lọc làm mượt có thể tăng tương quan ngắn hạn. ACF cao chưa chứng minh mô hình dự báo tốt ở mọi khoảng."
+  },
+  {
+    "id": "pacf",
+    "group": "Phân tích chuỗi",
+    "name": "Tự tương quan riêng phần (PACF)",
+    "meaning": "PACF đo liên hệ tuyến tính còn lại giữa hai mốc sau khi loại phần giải thích bởi các mốc ở giữa.",
+    "how": "Đọc theo số bước trễ và so với ACF ở cùng trễ. Hệ số không có đơn vị.",
+    "example": "Ở trễ 2 của đoạn 46680 trong tập học lượt 2, ACF là 0,8759 nhưng PACF là −0,4167 sau khi tính đến mốc ở giữa.",
+    "caution": "Một cột PACF lớn chỉ gợi ý độ trễ cần xem xét. Dự án chọn bậc AR bằng sai số trên tập xác thực."
+  },
+  {
+    "id": "adf",
+    "group": "Phân tích chuỗi",
+    "name": "Kiểm định nghiệm đơn vị (ADF)",
+    "meaning": "ADF kiểm tra giả thuyết chuỗi có nghiệm đơn vị, một nguyên nhân khiến chuỗi không dừng.",
+    "how": "Ở mức ý nghĩa 5%, p < 0,05 là bằng chứng bác bỏ giả thuyết có nghiệm đơn vị.",
+    "example": "Đoạn 46680 trong tập học lượt 2 có p < 0,0001 ở tín hiệu X sau lọc.",
+    "caution": "Bác bỏ nghiệm đơn vị chưa loại trừ mọi dạng không dừng. Nên xem thêm KPSS và đồ thị trượt."
+  },
+  {
+    "id": "kpss",
+    "group": "Phân tích chuỗi",
+    "name": "Kiểm định tính dừng quanh một mức (KPSS)",
+    "meaning": "Phiên bản KPSS dùng ở đây giả định chuỗi dừng quanh một mức cố định.",
+    "how": "Nếu p < 0,05 thì bác bỏ giả định dừng. Nếu p lớn hơn, dữ liệu chưa đủ để bác bỏ.",
+    "example": "Đoạn 46680 trong tập học lượt 2 có p ≥ 0,10. Đây là giới hạn của bảng tra.",
+    "caution": "ADF và KPSS có giả thuyết ban đầu khác nhau. Không dùng cùng một cách diễn giải p nhỏ cho cả hai."
+  },
+  {
+    "id": "psd",
+    "group": "Phân tích chuỗi",
+    "name": "Mật độ phổ công suất (PSD)",
+    "meaning": "PSD cho biết dao động của tín hiệu tập trung ở những dải tần số nào.",
+    "how": "Phương pháp Welch lấy trung bình các ước lượng phổ từ nhiều đoạn. Trục ngang tính bằng Hz, trục dọc tính bằng (m/s²)²/Hz.",
+    "example": "Với đoạn 46680 trong tập học lượt 2, đỉnh phổ ngoài tần số 0 nằm gần 0,039 Hz. Đường 3 Hz đánh dấu tần số cắt của bộ lọc.",
+    "caution": "Đỉnh phổ có thể đến từ biến thiên chậm của tín hiệu. Không thể trực tiếp suy ra tần suất phanh."
+  },
+  {
+    "id": "ccf",
+    "group": "Phân tích chuỗi",
+    "name": "Tương quan chéo (CCF)",
+    "meaning": "CCF đo mức liên hệ tuyến tính giữa hai tín hiệu khi dịch thời gian của một tín hiệu.",
+    "how": "Dự án so gia tốc X với vận tốc góc Z trong khoảng trễ từ −5 đến +5 giây. Trễ dương nghĩa là xét Z muộn hơn X.",
+    "example": "Trên đoạn 46680 trong tập học lượt 2, hệ số có độ lớn cao nhất chỉ khoảng 0,098 ở trễ +4,7 giây.",
+    "caution": "Tương quan yếu dù đạt cực đại. Độ trễ này không chứng minh chuyển động theo X gây ra chuyển động xoay."
+  },
+  {
+    "id": "pelt",
+    "group": "Phân tích chuỗi",
+    "name": "Tìm điểm thay đổi (PELT)",
+    "meaning": "PELT chia chuỗi thành các đoạn có mức trung bình tương đối ổn định.",
+    "how": "Dự án xét trung bình X từng giây. Mức phạt càng lớn thì thuật toán càng hạn chế thêm điểm chia.",
+    "example": "Đoạn 46680 trong tập học lượt 2 có 26 điểm đổi ở mức phạt 1 × ln(n), và 0 điểm ở mức 3 × ln(n), với n là số giây trọn vẹn.",
+    "caution": "Thuật toán xem toàn đoạn sau khi ghi. Các điểm này chỉ dùng để diễn giải, không đưa vào mô hình phát dự báo."
+  },
+  {
+    "id": "split",
+    "group": "Chia dữ liệu và tổng hợp",
+    "name": "Chia dữ liệu theo tài xế",
+    "meaning": "Tập học dùng để ước lượng mô hình, tập xác thực để chọn cấu hình và tập kiểm thử để đo kết quả trên một người được giữ riêng.",
+    "how": "Mỗi lượt dành ba người để học, một người để xác thực và một người để kiểm thử. Qua năm lượt, mỗi người được kiểm thử đúng một lần.",
+    "example": "Ở lượt 1, D3, D4 và D5 thuộc tập học, D2 thuộc tập xác thực, D1 thuộc tập kiểm thử.",
+    "caution": "Năm người cùng dùng một xe. V2.1 dùng lại những người đã xem kết quả ở V2 nên chỉ là đánh giá thăm dò."
+  },
+  {
+    "id": "seed",
+    "group": "Chia dữ liệu và tổng hợp",
+    "name": "Hạt giống ngẫu nhiên (seed)",
+    "meaning": "Seed là số khởi tạo cho các thao tác ngẫu nhiên khi huấn luyện mô hình.",
+    "how": "Với LSTM, tính điểm riêng từng seed rồi lấy trung bình. Độ lệch chuẩn giữa các điểm mô tả mức dao động khi huấn luyện lại.",
+    "example": "Dự án dùng ba seed 42, 43 và 44 cho so sánh LSTM. Dải dự báo V2.1 chỉ dùng seed 42.",
+    "caution": "Ba seed dùng lại cùng các mốc kiểm thử. Không cộng số mốc ba lần hoặc chọn riêng seed tốt nhất."
+  },
+  {
+    "id": "driver-mean",
+    "group": "Chia dữ liệu và tổng hợp",
+    "name": "Trung bình đều theo tài xế",
+    "meaning": "Mỗi người đóng góp một phần bằng nhau vào điểm chung, dù số chuyến và thời lượng lái khác nhau.",
+    "how": "Tính điểm riêng từng người, cộng các điểm rồi chia cho số tài xế có dữ liệu hợp lệ trong nhóm đang xét. Toàn bộ tập có 5 người, riêng kịch bản áp suất lốp có 3.",
+    "example": "Dự báo 1 giây có RMSE trung bình theo người là 0,6186 m/s² với LSTM sáu kênh và 0,6433 m/s² với AR.",
+    "caution": "Kiểm tra số người có dữ liệu trong từng nhóm. Tài xế ít mẫu có thể có điểm dao động mạnh."
+  },
+  {
+    "id": "pooled",
+    "group": "Chia dữ liệu và tổng hợp",
+    "name": "Gộp mốc hoặc gộp sự kiện",
+    "meaning": "Cách gộp tính chỉ số một lần trên toàn bộ mốc hoặc sự kiện trong phạm vi đang xét.",
+    "how": "Với RMSE, cộng sai số bình phương ở mọi mốc, chia tổng số mốc rồi lấy căn. Với F1, gộp số đếm theo lớp trước khi tính điểm.",
+    "example": "Ở 1 giây, RMSE gộp là 0,6841 m/s² với AR và 0,6922 m/s² với LSTM sáu kênh, đảo thứ hạng so với trung bình theo tài xế.",
+    "caution": "Người có nhiều mốc ảnh hưởng nhiều hơn khi gộp. Chỉ so hai mô hình khi dùng cùng cách tổng hợp."
+  },
+  {
+    "id": "lr",
+    "group": "Mô hình",
+    "name": "Hồi quy logistic (LR)",
+    "meaning": "Bộ phân loại này dùng tổ hợp tuyến tính các đặc trưng để ước lượng xác suất từng lớp hành vi.",
+    "how": "Mô hình chuẩn hóa đặc trưng và cân bằng trọng số lớp khi học. Dự án chọn ngưỡng phát hiện trên tập xác thực.",
+    "example": "LR ghép đúng 96 trong 226 sự kiện, với Macro-F1 sự kiện trung bình theo người bằng 0,1771.",
+    "caution": "Số lần ghép đúng chưa phản ánh báo nhầm. LR báo nhầm 481,20 lần trên mỗi giờ được chấm."
+  },
+  {
+    "id": "rf",
+    "group": "Mô hình",
+    "name": "Rừng ngẫu nhiên (RF)",
+    "meaning": "RF kết hợp nhiều cây quyết định để nhận dạng hành vi từ đặc trưng của cửa sổ tín hiệu.",
+    "how": "Bản đầy đủ dùng 200 cây. Mô hình tổng hợp điểm theo lớp rồi áp dụng quy tắc phát hiện đã chọn trên tập xác thực.",
+    "example": "Macro-F1 sự kiện của RF là 0,1762 khi tính đều theo tài xế và 0,1715 khi gộp sự kiện.",
+    "caution": "RF nhận dạng hành vi ở mốc hiện tại. Đường dự báo gia tốc trên màn hình Phát lại do một mô hình khác tạo ra."
+  },
+  {
+    "id": "et",
+    "group": "Mô hình",
+    "name": "Tập hợp cây ngẫu nhiên hóa mạnh (ET)",
+    "meaning": "Extra Trees dùng nhiều cây có ngưỡng chia được chọn ngẫu nhiên để phân loại từng cửa sổ.",
+    "how": "Bản V2.1 dùng 240 cây và 117 đặc trưng. ET chọn lớp sự kiện có điểm cao nhất nếu đủ ngưỡng, còn lại là nền.",
+    "example": "ET ghép đúng 103 trong 226 sự kiện. Macro-F1 sự kiện trung bình theo tài xế là 0,3270.",
+    "caution": "So với RF, cả đặc trưng, trọng số và quy tắc phát hiện đều thay đổi. Không thể quy mọi chênh lệch cho riêng loại cây."
+  },
+  {
+    "id": "et-hold",
+    "group": "Mô hình",
+    "name": "Extra Trees giữ trạng thái (ET-hold)",
+    "meaning": "ET-hold dùng lại điểm của ET và có thể duy trì nhãn đang phát khi điểm tạm giảm.",
+    "how": "Giữ nhãn khi điểm còn ít nhất nửa ngưỡng khởi phát. Nếu thấp hơn, cho phép tối đa hai bước liên tiếp, mỗi bước 0,2 giây.",
+    "example": "ET-hold ghép đúng 119 trong 226 sự kiện, đạt Macro-F1 trung bình theo người 0,4270 và báo nhầm 133,32 lần mỗi giờ.",
+    "caution": "Giữ trạng thái có thể kéo dài đoạn dự đoán. Trong lần tăng tốc bắt đầu ở giây 502,3 của chuyến 46680, mô hình báo trễ 5,2 giây dù ghép đúng."
+  },
+  {
+    "id": "persistence",
+    "group": "Mô hình",
+    "name": "Giữ giá trị gần nhất (Persistence)",
+    "meaning": "Mốc so sánh đơn giản này dùng số đo X sau lọc ở thời điểm phát làm dự báo cho tương lai.",
+    "how": "Giá trị dự báo giống nhau ở cả ba khoảng. Sai số thay đổi vì số đo tại từng đích khác nhau.",
+    "example": "Ở giây 246,7 của chuyến 46680, Persistence dự báo −2,2885 m/s² cho cả ba đích sau 0,5, 1 và 2 giây.",
+    "caution": "Tín hiệu thay đổi chậm có thể giúp cách này đạt sai số thấp. Cần so mô hình khác trên cùng các mốc."
+  },
+  {
+    "id": "ar",
+    "group": "Mô hình",
+    "name": "Mô hình tự hồi quy (AR)",
+    "meaning": "AR dùng tổ hợp tuyến tính các giá trị X gần đây để dự báo giá trị tiếp theo.",
+    "how": "Bậc AR là số giá trị trễ dùng mỗi bước. Để dự báo xa hơn, đưa kết quả vừa dự báo vào lịch sử và lặp lại.",
+    "example": "Dự án thử các bậc 5, 10, 20 và 50 trên tập xác thực. Ở 1 giây, RMSE kiểm thử trung bình theo người là 0,6433 m/s².",
+    "caution": "Lỗi ở bước trước có thể truyền sang bước sau. Bậc AR khác với số bước cần dự báo."
+  },
+  {
+    "id": "arima",
+    "group": "Mô hình",
+    "name": "Tự hồi quy tích hợp trung bình trượt (ARIMA)",
+    "meaning": "ARIMA kết hợp các giá trị trễ và sai số quá khứ, có thể lấy sai phân trước khi lập mô hình.",
+    "how": "Dự án thử ARIMA(2,d,1), với hai bậc tự hồi quy, d bằng 0 hoặc 1 lần sai phân và một bậc sai số trễ.",
+    "example": "Ở khoảng 1 giây, RMSE trung bình theo tài xế của ARIMA là 0,6752 m/s², so với 0,6433 m/s² của AR.",
+    "caution": "Thành phần trung bình trượt ở đây dùng sai số trễ. Nó khác với đường trung bình trượt 10 giây trên đồ thị phân tích."
+  },
+  {
+    "id": "lstm",
+    "group": "Mô hình",
+    "name": "Mạng bộ nhớ dài và ngắn hạn (LSTM)",
+    "meaning": "LSTM là mạng nơ-ron xử lý mẫu theo thứ tự thời gian và học cách giữ hay loại bỏ thông tin trước đó.",
+    "how": "Bản một kênh chỉ dùng gia tốc X. Bản sáu kênh dùng cả gia tốc và vận tốc góc trên ba trục. Cả hai dự báo X ở ba khoảng từ 50 mẫu gần nhất.",
+    "example": "Ở 1 giây, RMSE trung bình theo người và seed là 0,6372 m/s² với một kênh và 0,6186 m/s² với sáu kênh.",
+    "caution": "Thêm kênh cũng làm thay đổi số tham số. Kết quả trung bình tốt hơn chưa cho thấy mọi tài xế đều hưởng lợi."
+  },
+  {
+    "id": "accuracy",
+    "group": "Chấm nhận dạng",
+    "name": "Tỷ lệ nhận đúng toàn bộ (Accuracy)",
+    "meaning": "Accuracy cho biết tỷ lệ cửa sổ được gán đúng nhãn, tính cả lớp nền.",
+    "how": "Cộng các ô trên đường chéo ma trận nhầm lẫn rồi chia tổng số cửa sổ có nhãn. Đọc theo phần trăm.",
+    "example": "RF nhận đúng 35.324 trong 40.130 cửa sổ, đạt 88,0%. Riêng lớp nền có 35.142 cửa sổ thật.",
+    "caution": "Khi nền chiếm đa số, Accuracy cao vẫn có thể đi kèm nhiều lần phanh bị bỏ sót."
+  },
+  {
+    "id": "precision",
+    "group": "Chấm nhận dạng",
+    "name": "Tỷ lệ đúng trong số lần báo (Precision)",
+    "meaning": "Trong những lần mô hình báo một lớp, có bao nhiêu lần đúng?",
+    "how": "Chia số nhận đúng cho tổng số báo của lớp đó, tức TP / (TP + FP). Trong ma trận, đọc theo cột dự đoán.",
+    "example": "RF báo phanh ở 482 cửa sổ, đúng 339 cửa sổ. Precision của lớp phanh là 70,3%.",
+    "caution": "Precision cao vẫn có thể đi kèm nhiều lần bỏ sót. Khi mô hình không báo lần nào, tỷ lệ này không xác định."
+  },
+  {
+    "id": "recall",
+    "group": "Chấm nhận dạng",
+    "name": "Tỷ lệ tìm được trong số lần thật (Recall)",
+    "meaning": "Trong những lần một lớp thực sự xuất hiện, mô hình tìm được bao nhiêu?",
+    "how": "Chia số nhận đúng cho tổng số thật của lớp đó, tức TP / (TP + FN). Trong ma trận, đọc theo hàng nhãn thật.",
+    "example": "Trong 1.723 cửa sổ phanh thật, RF nhận đúng 339 cửa sổ. Recall của lớp phanh là 19,7%.",
+    "caution": "Recall cao có thể đi kèm nhiều báo nhầm. Khi không có mẫu thật của lớp, tỷ lệ này không xác định."
+  },
+  {
+    "id": "macro-f1",
+    "group": "Chấm nhận dạng",
+    "name": "Điểm cân bằng theo lớp (F1 và Macro-F1)",
+    "meaning": "F1 kết hợp Precision và Recall của một lớp. Macro-F1 cho mỗi lớp có mẫu thật trọng số bằng nhau.",
+    "how": "Tính F1 mỗi lớp bằng 2TP / (2TP + FP + FN), rồi lấy trung bình các lớp có mẫu thật. Điểm từ 0 đến 1, càng cao càng tốt.",
+    "example": "Khi gộp dữ liệu, RF đạt Macro-F1 bằng 0,4136 ở cấp cửa sổ và 0,1715 ở cấp sự kiện.",
+    "caution": "Điểm cửa sổ gồm cả nền. Điểm sự kiện chỉ xét tăng tốc, phanh và vào cua. Trung bình theo lớp và trung bình theo tài xế là hai bước khác nhau."
+  },
+  {
+    "id": "iou",
+    "group": "Chấm nhận dạng",
+    "name": "Độ trùng thời gian của hai đoạn (IoU)",
+    "meaning": "IoU đo mức chồng lấn giữa một đoạn dự đoán và một đoạn tham chiếu.",
+    "how": "Lấy thời lượng giao chia thời lượng hợp. Ghép các cặp cùng lớp, cùng chuyến theo IoU giảm dần, tối thiểu 0,30. Mỗi đoạn chỉ được ghép một lần.",
+    "example": "Ở chuyến 46680, lần tăng tốc từ giây 502,3 đến 513,2 được ET-hold báo từ 507,5 đến 512,5. IoU bằng 5,0 / 10,9 ≈ 45,9%.",
+    "caution": "Vượt ngưỡng IoU vẫn có thể báo muộn. Ngưỡng 30% là điều kiện ghép đoạn, khác với ngưỡng điểm lớp của mô hình."
+  },
+  {
+    "id": "false-hour",
+    "group": "Chấm nhận dạng",
+    "name": "Số lần báo nhầm mỗi giờ",
+    "meaning": "Chỉ số này cho biết có bao nhiêu đoạn dự đoán không ghép được với sự kiện thật trên mỗi giờ đủ điều kiện chấm.",
+    "how": "Lấy số lần báo nhầm chia thời lượng được chấm tính bằng giờ. Giá trị thấp hơn tương ứng ít báo nhầm hơn.",
+    "example": "RF báo nhầm 169 lần trong 2,22775 giờ được chấm, tương đương 75,86 lần/giờ.",
+    "caution": "Không chia cho toàn bộ 13,18 giờ tín hiệu. Vùng chưa rõ nhãn bị loại khi chấm và chú thích có thể chưa bao quát hết thực tế."
+  },
+  {
+    "id": "delay",
+    "group": "Chấm nhận dạng",
+    "name": "Độ trễ phát hiện sự kiện",
+    "meaning": "Độ trễ đo khoảng thời gian từ lúc sự kiện thật bắt đầu đến khi mô hình phát thông báo tương ứng.",
+    "how": "Lấy thời điểm báo trừ thời điểm bắt đầu thật, tính bằng giây. Số âm là báo sớm, số dương là báo muộn.",
+    "example": "Với 45 sự kiện RF ghép đúng, độ trễ trung vị là 0,90 giây và phân vị 90% là 2,42 giây.",
+    "caution": "Độ trễ chỉ tính trên các cặp ghép đúng. Cần xem thêm số sự kiện bị bỏ sót."
+  },
+  {
+    "id": "mae",
+    "group": "Chấm dự báo",
+    "name": "Sai số tuyệt đối trung bình (MAE)",
+    "meaning": "MAE cho biết dự báo lệch khỏi số đo trung bình bao nhiêu, bất kể cao hơn hay thấp hơn.",
+    "how": "Ở mỗi đích, lấy trị tuyệt đối của dự báo trừ số đo rồi tính trung bình. Đơn vị là m/s², càng thấp càng tốt.",
+    "example": "Ở 1 giây, MAE của LSTM sáu kênh trung bình theo người và seed là 0,3461 m/s².",
+    "caution": "MAE không cho biết hướng sai lệch và có thể che khuất một số lỗi rất lớn."
+  },
+  {
+    "id": "rmse",
+    "group": "Chấm dự báo",
+    "name": "Căn sai số bình phương trung bình (RMSE)",
+    "meaning": "RMSE phản ánh độ lớn sai số và nhạy với những lần dự báo lệch nhiều.",
+    "how": "Bình phương sai số ở mỗi đích, tính trung bình rồi lấy căn bậc hai. Đơn vị là m/s², càng thấp càng tốt.",
+    "example": "Ở 1 giây, LSTM sáu kênh có RMSE trung bình theo người và seed là 0,6186 m/s². Giữ giá trị gần nhất đạt 0,7020 m/s².",
+    "caution": "So sánh trên cùng khoảng dự báo, cùng tập mốc và cùng cách tổng hợp. RMSE không phải tỷ lệ phần trăm."
+  },
+  {
+    "id": "gain",
+    "group": "Chấm dự báo",
+    "name": "Mức giảm sai số so với giữ nguyên",
+    "meaning": "Chỉ số này cho biết RMSE giảm bao nhiêu phần trăm so với Persistence trên cùng tập mốc.",
+    "how": "Tính 100 × (1 − RMSE mô hình / RMSE Persistence). Số dương là giảm lỗi. Khi tính đều theo người, lấy trung bình các phần trăm riêng.",
+    "example": "Ở 1 giây, LSTM sáu kênh giảm RMSE trung bình 12,28% theo tài xế và seed. Khi gộp mốc, mức giảm là 7,41%.",
+    "caution": "Tỷ lệ tính từ hai RMSE đã lấy trung bình có thể khác trung bình của các tỷ lệ riêng."
+  },
+  {
+    "id": "coverage",
+    "group": "Chấm dự báo",
+    "name": "Dải dự báo và độ phủ thực đo",
+    "meaning": "Độ phủ là tỷ lệ mốc có số đo thực tế tại đích nằm trong dải quanh dự báo điểm.",
+    "how": "Với LSTM sáu kênh seed 42, lấy phân vị 90% sai số tuyệt đối trên người xác thực cho từng lượt và khoảng. Cộng và trừ giá trị này vào dự báo để tạo dải.",
+    "example": "Ở 1 giây, độ phủ gộp là 89,10%. Khi đích có nhãn phanh, chỉ 1.627 trong 3.454 mốc nằm trong dải, tương đương 47,10%.",
+    "caution": "90% là mức hiệu chỉnh trên tập xác thực. Độ phủ trên người mới hoặc trong từng hành vi có thể thấp hơn nhiều."
+  }
+]

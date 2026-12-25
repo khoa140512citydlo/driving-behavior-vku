@@ -1,0 +1,167 @@
+.br-page{
+ --br-line:#d7e1ef;--br-pale:#f1f6fe;--br-blue:#0955c9;--br-gap:clamp(18px,4.8vw,80px);
+ color:#102746;background:#fff;font-size:18px;font-weight:500;line-height:1.52
+}
+.br-page .br-wrap{margin:auto;width:min(100% - 2 * var(--br-gap),1320px);display:flex;flex-direction:column;min-height:100svh}
+.br-page button{color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;min-width:46px;border:1px solid transparent;padding:9px 12px;font-weight:730;font-size:16px;line-height:1.35;border-radius:11px;transition:transform .15s,background .15s}
+.br-page button:hover:not(:disabled){background:var(--br-pale);transform:translateY(-1px)}
+.br-page button:active:not(:disabled){transform:translateY(1px)}
+.br-page button:focus-visible{outline:3px solid var(--br-blue);outline-offset:3px}
+.br-page button svg{width:21px;height:21px}
+.br-page :is(.br-head,.br-brand,.br-nav,.br-actions,.br-cap,.br-pair,.br-legend,.br-progress),.br-page .br-legend span{display:flex;align-items:center;gap:10px}
+.br-page :is(.br-head,.br-nav,.br-cap,.br-pair){justify-content:space-between}
+.br-page .br-head{border-bottom:1px solid var(--br-line);min-height:80px}
+.br-page .br-brand{font-weight:800;letter-spacing:-.045em;font-size:22px;white-space:nowrap}
+.br-page .br-icon{padding:8px;border-color:var(--br-line)}
+.br-page .br-stage{flex:1;align-content:center;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;padding-block:clamp(25px,4vh,55px)}
+.br-page .br-copy{padding-right:clamp(15px,3.3vw,50px);min-width:0}
+.br-page .br-topic{color:var(--br-blue);font-size:15px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:21px}
+.br-page h1{outline:none;font-size:clamp(35px,3.65vw,56px);line-height:1.14;font-weight:800;letter-spacing:-.043em;text-wrap:balance}
+.br-page[data-scene="0"] h1{font-size:clamp(38px,4.3vw,66px)}
+.br-page .br-lead{font-size:clamp(18px,1.55vw,23px);line-height:1.55;margin-top:21px;text-wrap:pretty}
+.br-page .br-lead b{color:#102746}
+.br-page .br-answer{margin-top:31px;font-size:clamp(17px,1.32vw,20px);line-height:1.5;max-width:30em;text-wrap:pretty}
+.br-page .br-answer strong{display:block;font-size:clamp(29px,2.96vw,47px);letter-spacing:-.04em;line-height:1.22;color:var(--br-blue);margin-bottom:7px;font-weight:800}
+.br-page .br-answer small{font-weight:730;font-size:.57em;letter-spacing:0}
+.br-page .br-answer .br-scope{font-size:clamp(22px,1.85vw,28px);color:inherit;letter-spacing:-.03em}
+.br-page .br-answer .br-pred{color:#a74408}
+.br-page .br-figure{border:1px solid #d7e4f6;background:var(--br-pale);border-radius:24px;padding:clamp(21px,2.5vw,40px);min-height:clamp(398px,36vw,497px);display:flex;flex-direction:column;justify-content:space-between;gap:21px;min-width:0}
+.br-page h2{font-size:clamp(18px,1.5vw,24px);font-weight:790;letter-spacing:-.022em;line-height:1.35}
+.br-page .br-detail{color:#425a76;font-size:clamp(15px,1.2vw,18px);margin-top:6px;font-weight:590}
+.br-page .br-cap{align-items:flex-start;flex-wrap:wrap}
+.br-page .br-cap strong{line-height:1.3;padding:8px 12px;font-size:15px;color:#00644e;background:#dbf3ea;border-radius:8px}
+.br-page .br-plot{display:block;width:100%;height:auto;overflow:visible;font-weight:670}
+.br-page .br-legend{gap:21px;flex-wrap:wrap;font-size:16px;color:#425a76;font-weight:670}
+.br-page .br-legend span:before{content:"";display:block;width:24px;height:4px;background:var(--br-blue);border-radius:2px}
+.br-page .br-legend span+span:before{width:12px;height:12px;background:#a74408;transform:rotate(45deg);border-radius:0}
+.br-page .br-columns{display:grid;gap:22px}
+.br-page .br-pair{font-size:clamp(17px,1.38vw,22px);font-weight:680;line-height:1.35}
+.br-page .br-pair b{letter-spacing:-.02em;white-space:nowrap}
+.br-page .br-axis{font-size:15px;color:#425a76}
+.br-page .br-track{position:relative;background:#dbe5f3;height:19px;border-radius:5px;margin-top:10px}
+.br-page .br-track i{display:block;height:100%;border-radius:5px;background:#627b97}
+.br-page :is(.br-best,.br-ratio) .br-track i{background:var(--br-blue)}
+.br-page .br-best .br-pair{color:var(--br-blue);font-weight:800}
+.br-page .br-ratio .br-pair{align-items:flex-end}
+.br-page .br-ratio b{font-size:clamp(26px,2.4vw,38px);line-height:1.1;letter-spacing:-.045em;color:var(--br-blue)}
+.br-page .br-ratio .br-track{height:23px}
+.br-page .br-risk .br-track i{background:#b95213}
+.br-page .br-risk b{color:#a74408}
+.br-page .br-track em{position:absolute;top:-6px;bottom:-6px;left:90%;border-left:3px dashed #102746}
+.br-page .br-note{padding-left:12px;border-left:3px solid var(--br-blue);color:#314d70;font-size:clamp(16px,1.25vw,20px);font-weight:620}
+.br-page .br-nav{border-top:1px solid var(--br-line);padding-block:22px}
+.br-page .br-next,.br-page .br-switch [aria-pressed="true"]{background:var(--br-blue);color:white}
+.br-page .br-next{min-height:52px;gap:14px;font-size:17px;padding:12px 19px}
+.br-page :is(.br-next,.br-switch [aria-pressed="true"]):hover:not(:disabled){background:#0643a3}
+.br-page .br-nav .br-icon{min-height:52px;min-width:52px}
+.br-page .br-tools{gap:0;color:#273f60}
+.br-page .br-progress{gap:5px;margin-right:3px}
+.br-page .br-progress i{width:clamp(14px,1.7vw,27px);height:5px;border-radius:4px;background:#dce4ef}
+.br-page .br-progress i.br-past{background:var(--br-blue)}
+.br-page dialog{margin:auto;width:min(575px,94%);max-height:87svh;background:white;color:inherit;padding:clamp(18px,3vw,34px);border:1px solid var(--br-line);border-radius:20px;box-shadow:0 16px 80px #0718362c}
+.br-page dialog::backdrop{background:#081c3a73}
+.br-page dialog .br-head{min-height:0;padding-bottom:13px}
+.br-page dialog h2{font-size:25px;font-weight:800}
+.br-page dialog p{margin-top:16px;color:inherit}
+.br-page dialog .br-switch{margin-block:16px}
+.br-page dialog .br-switch button{flex:1;border-color:var(--br-line)}
+.br-page dialog .br-jump{width:100%;justify-content:flex-start;font-size:17px;min-height:49px}
+.br-page dialog .br-jump b{min-width:32px;color:var(--br-blue)}
+.br-page dialog .br-jump[aria-current]{background:var(--br-pale);color:var(--br-blue)}
+.br-page dialog .br-more{color:var(--br-blue);margin-top:12px}
+@media (prefers-reduced-motion:no-preference){.br-page .br-stage{animation:enter .2s ease-out}}
+@media(max-width:1220px){
+ .br-page .br-progress{display:none}
+ .br-page .br-tools button{font-size:15px;padding-inline:9px}
+}
+@media(max-width:1100px){
+ .br-page{--br-gap:3.8vw}
+ .br-page .br-copy{padding-right:14px}
+ .br-page .br-head{min-height:72px}
+ .br-page .br-figure{padding:23px;gap:18px;min-height:374px}
+ .br-page .br-nav{padding-block:17px}
+ .br-page .br-actions{gap:6px}
+ .br-page .br-tools{gap:0}
+ .br-page .br-tools button{padding-inline:7px}
+ .br-page .br-answer{margin-top:23px}
+ .br-page .br-cap strong{font-size:14px}
+}
+@media(max-height:730px) and (min-width:901px){
+ .br-page .br-head{min-height:62px}
+ .br-page .br-stage{padding-block:18px}
+ .br-page .br-figure{min-height:334px;padding:20px 24px;gap:10px}
+ .br-page .br-plot{max-height:32vh}
+ .br-page .br-nav{padding-block:12px}
+ .br-page .br-answer,.br-page .br-lead{margin-top:15px}
+ .br-page h1,.br-page[data-scene="0"] h1{font-size:clamp(32px,3.4vw,49px)}
+ .br-page .br-topic{margin-bottom:12px}
+ .br-page .br-columns{gap:16px}
+}
+@media(max-width:965px){
+ .br-page .br-next{padding-inline:12px;font-size:16px;gap:8px}
+}
+@media(max-width:900px){
+ .br-page{--br-gap:clamp(18px,5vw,40px)}
+ .br-page .br-wrap{max-width:690px}
+ .br-page .br-stage{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:24px;padding-block:25px}
+ .br-page .br-copy{padding-right:0}
+ .br-page .br-figure{padding:24px;min-height:317px;gap:16px}
+ .br-page .br-topic{margin-bottom:12px}
+ .br-page h1,.br-page[data-scene="0"] h1{font-size:clamp(33px,5.4vw,44px)}
+ .br-page .br-lead{margin-top:12px;font-size:19px}
+ .br-page .br-answer{margin-top:14px}
+ .br-page .br-answer strong{font-size:30px;margin-bottom:3px}
+ .br-page .br-answer .br-scope{font-size:22px}
+ .br-page .br-nav{flex-wrap:wrap;justify-content:center;gap:9px;padding-block:12px 17px}
+ .br-page .br-nav .br-actions{width:100%;justify-content:space-between}
+ .br-page .br-move{order:-1}
+ .br-page .br-next{flex:1}
+ .br-page .br-plot{max-height:260px}
+}
+@media(max-width:720px){
+ .br-page .br-head{min-height:65px}
+ .br-page .br-brand{font-size:18px;gap:7px}
+ .br-page .br-brand img{width:28px;height:28px}
+ .br-page .br-menu{padding:8px}
+ .br-page .br-menu span,.br-page .br-cap strong{display:none}
+ .br-page .br-figure{gap:12px;min-height:0;padding:16px 20px;border-radius:18px}
+ .br-page .br-stage{padding-block:13px;gap:16px}
+ .br-page .br-topic{font-size:13px;margin-bottom:9px}
+ .br-page .br-lead{font-size:17px}
+ .br-page .br-answer{font-size:16px}
+ .br-page .br-answer .br-scope{font-size:20px}
+ .br-page .br-answer strong{font-size:27px}
+ .br-page .br-legend{font-size:14px;gap:14px}
+ .br-page .br-next{font-size:15px}
+ .br-page .br-tools button{font-size:14px;padding-inline:4px;gap:6px}
+ .br-page .br-ratio b{font-size:24px}
+ .br-page .br-pair{font-size:16px}
+ .br-page .br-columns{gap:19px}
+ .br-page .br-track{height:15px}
+ .br-page .br-ratio .br-track{height:17px}
+ .br-page .br-detail,.br-page .br-note{font-size:15px}
+ .br-page h1,.br-page[data-scene="0"] h1{font-size:clamp(27px,7.6vw,35px)}
+ .br-page dialog{font-size:16px}
+ .br-page dialog h2{font-size:20px}
+}
+@media(max-width:520px){
+ .br-page .br-tools button{flex:1}
+ .br-page .br-tools svg{display:none}
+ .br-page .br-head .br-actions{gap:3px}
+}
+@media(max-width:365px){
+ .br-page{--br-gap:12px}
+ .br-page .br-brand{font-size:15px;gap:4px}
+ .br-page .br-brand img{width:24px;height:24px}
+ .br-page .br-head .br-actions{gap:1px}
+ .br-page .br-head button{min-width:44px;padding-inline:6px}
+ .br-page .br-figure{padding:15px}
+ .br-page .br-lead{font-size:16px}
+ .br-page .br-legend{font-size:13px}
+ .br-page .br-legend span:before{width:17px}
+ .br-page .br-ratio .br-pair{flex-wrap:wrap}
+ .br-page .br-pair{font-size:15px}
+ .br-page .br-ratio b{font-size:22px}
+ .br-page .br-tools button{font-size:13px}
+}
+

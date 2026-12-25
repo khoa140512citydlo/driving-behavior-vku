@@ -1,0 +1,76 @@
+﻿DRIVING BEHAVIOR V2.4
+Phân tích chuỗi thời gian cảm biến điện thoại để nhận dạng sự kiện lái xe
+và dự báo ngắn hạn tín hiệu chuyển động
+
+1. Xem sản phẩm ngay sau khi giải nén
+
+Mở TRINH_BAY_V24.html bằng Chrome hoặc Edge để xem bài trình bày
+và trang So sánh mô hình. Tệp này hoạt động khi không có Internet.
+
+Trên Windows có Python 3.9 trở lên, nhấp đúp MO_TRINH_BAY.cmd để
+mở cả website và phần Nghiên cứu. Giữ cửa sổ máy chủ mở trong lúc xem.
+Chọn So sánh mô hình ở đầu trang để xem cả hai bảng xếp hạng.
+Hướng dẫn trình bày nằm trong HUONG_DAN_BAO_VE_V24.md.
+
+2. Tìm mã nguồn
+
+src/                         Xử lý dữ liệu, học mô hình và đánh giá
+  download.py, ingest.py      Kiểm tra, đồng bộ và lấy mẫu tín hiệu
+  analysis.py                 Phân tích chuỗi thời gian
+  recognition.py, et21.py     Nhận dạng và ghép sự kiện
+  threshold23.py, xgb23.py    Điều chỉnh ngưỡng và XGBoost
+  forecast.py, fc_core.py     Điều phối dự báo, AR và ARIMA
+  fc_neural.py, gru23.py      LSTM và GRU
+  story24.py                  Các tình huống minh họa
+notebooks/                    Hai sổ tay phân tích
+tests/                        Kiểm thử Python
+website/src/                  Giao diện React và TypeScript
+  Story24.tsx                 Bài trình bày 7 màn
+  ModelComparison.tsx         Trang so sánh mô hình
+website/comparisonData.mjs    Tổng hợp điểm từ dữ liệu của website
+website/tests/                Kiểm thử trình duyệt
+website/public/data/          Số liệu đã xử lý và dự đoán phục vụ demo
+website/dist24/               Bản đã dựng để chạy ngoại tuyến
+results/                      Bảng kết quả và dữ liệu kiểm tra chọn lọc
+PROTOCOL*.md                  Phương pháp và quy trình từng thí nghiệm
+GIAY_PHEP.txt                 Nguồn dữ liệu và giấy phép
+SHA256SUMS.txt                Mã kiểm tra các tệp trong gói
+
+3. Chỉnh sửa và dựng lại website
+
+Mở PowerShell ở thư mục chứa tệp này. Dự án dùng Node.js 26.13.1
+và npm 11.20.0. Cần Internet cho lần cài thư viện đầu tiên.
+
+    npm.cmd --prefix website ci --no-audit --no-fund
+    npm.cmd --prefix website run build
+    python website/check24.py
+
+Kiểm thử giao diện cần Chrome hoặc Edge. Lệnh dựng cập nhật dist24
+và TRINH_BAY_V24.html từ mã nguồn cùng dữ liệu cục bộ.
+
+4. Chạy mã Python
+
+Để huấn luyện, dùng một bản giải nén riêng vì quy trình có thể thay đổi
+dữ liệu trình diễn. Cài Python 3.11 và Node.js. Tệp setup.ps1 cài môi
+trường từ requirements.txt, trong đó có PyTorch 2.9.1 với CUDA 12.8.
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+    .\.venv\Scripts\python.exe -m pytest -q tests/test_story24.py tests/test_error_cases23.py
+
+Nếu cần XGBoost, xem lệnh cài phiên bản 3.0.5 trong PROTOCOL_23.md.
+Để dùng lại dữ liệu gốc, đặt nguyên tệp data.zip tại data/raw/data.zip.
+Nếu thiếu tệp đó, quy trình sẽ tải khoảng 5,05 GB từ Mendeley Data.
+Lệnh sau chạy thử với mã lần chạy riêng.
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run_pipeline.ps1 -Smoke -RunId thu_nghiem
+
+Gói này chứa mã nguồn và dữ liệu phục vụ website. Bộ dữ liệu thô,
+trọng số đã huấn luyện, tệp dự đoán trung gian, môi trường .venv,
+node_modules và các ZIP phiên bản cũ được tách riêng. Các kiểm thử
+tích hợp và lệnh đóng gói lịch sử có thể cần thêm các tệp đó.
+Không dùng tên qmv1 để tạo lần chạy mới trong thư mục có sẵn results/qmv1.
+
+Nguồn dữ liệu Q-Motion V1, Mariana Fernandes và cộng sự, Mendeley Data.
+https://data.mendeley.com/datasets/p5376m6xfc/1
+Giấy phép dữ liệu CC BY-NC 4.0. Dữ liệu cảm biến đã được đồng bộ,
+lọc, lấy mẫu lại ở 10 Hz và ánh xạ nhãn để phục vụ nghiên cứu.

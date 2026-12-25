@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "run_id": "qm21",
+  "reference_run": "qmv1",
+  "primary_iou": 0.3,
+  "rows_per_model": 236530,
+  "scored_per_model": 40130,
+  "sessions": 80,
+  "drivers": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5"
+  ],
+  "checks": [
+    "same_driver_fold_session_clock_as_RF",
+    "same_labels_and_mask_as_RF",
+    "window_and_event_metrics",
+    "single_use_temporal_iou",
+    "per_class",
+    "per_driver",
+    "pooled",
+    "equal_driver_weights"
+  ],
+  "macro_f1_by_iou": {
+    "LR": {
+      "0.1": 0.2561275799113404,
+      "0.3": 0.17709682435065593,
+      "0.5": 0.06759445841368986
+    },
+    "RF": {
+      "0.1": 0.3176374013652327,
+      "0.3": 0.17616771878479262,
+      "0.5": 0.0433146432426203
+    },
+    "ET": {
+      "0.1": 0.4359240114602788,
+      "0.3": 0.32701096620355846,
+      "0.5": 0.2217618390596173
+    },
+    "ET-hold": {
+      "0.1": 0.5113088044315569,
+      "0.3": 0.4269523505262309,
+      "0.5": 0.26141924467357613
+    }
+  },
+  "sensitivity_rows": 72,
+  "inputs": {
+    "qmv1/recognition/predictions.parquet": "0e7703f82bc54e7029d56a6a9e410d27245a271b1d816d0534ca798c0cab537d",
+    "qmv1/recognition/metrics.csv": "070ed6762f5828ae6a06dd3e3a1493c1c28063e5a72305031f55bd5d9f91a143",
+    "qmv1/recognition/metrics_per_class.csv": "99c32d2f947f712bc6b37218f3faf232c6d82306f081cfb41d83a86a533a8127",
+    "qmv1/recognition/scores_by_driver.csv": "372c71c71ee24fb11f8ae99a0334bbfe1f582457b564102fbabafeb6a2fcc085",
+    "qm21/recognition/predictions.parquet": "ce01800276bcfa415fa8cff6b494717aa2db85e3f1d0f17365e9f7307abc481d",
+    "qm21/recognition/metrics.csv": "e45711054c2f226151f12626a940d3600a9d659e5669371954e57436a2747114",
+    "qm21/recognition/metrics_per_class.csv": "600d62b7902d3decaaf4f2f8a0d8c37282ffdb2f65271136b5a12e60487e8175",
+    "qm21/recognition/scores_by_driver.csv": "49b5d48674e57544f426d6aaefcc835f41b3db4eb9518d88491d84635473c002"
+  },
+  "implementation_sha256": {
+    "verify_upgrade.py": "a17a311f280e677977c10972302ef7ca81197c41d4d7ebbe18f84adea8567bcb",
+    "rc_verify.py": "9dad15c8c0d325281b62aaa35bc085079944d14f213956a5a3e289676e015030"
+  },
+  "interpretation": "Đổi ngưỡng ghép IoU sau khi khóa dự đoán. Báo cáo chính dùng 0,3. Không dùng độ nhạy này để chọn mô hình, ngưỡng phát hoặc cấu hình.",
+  "sensitivity_sha256": "515c7b43324ef800f61f19b468733d9ec5c85875f548f01ae1cbdb9fabe10aa8"
+}

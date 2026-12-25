@@ -1,0 +1,19 @@
+# V2.1 · Thí nghiệm bổ sung trên Q-Motion
+
+Ngày 15/12/2026. Đăng ký trước khi chạy các mô hình bổ sung. Kết quả V2 trên năm người đã được xem. Các đánh giá dưới đây là thăm dò trên cùng dữ liệu, không phải tái kiểm định độc lập. Giữ giao thức và kết quả chính qmv1. Không sử dụng nhãn tự động hay thông tin sau mốc phát quyết định để làm đặc trưng. Dùng dữ liệu đã xử lý và bảng chia của lần chạy đầy đủ qmv1.
+
+## Nhận dạng và ranh giới sự kiện
+
+**Câu hỏi thứ nhất.** Đặc trưng ở nhiều độ dài trong 2 giây gần nhất kết hợp Extra Trees (ET) và ngưỡng điểm lớp mục tiêu có giúp phát hiện sự kiện so với RF cũ không? Kỳ vọng trung bình đều Macro-F1 sự kiện của ET cao hơn RF. Bác bỏ nếu chênh lệch không dương. Thay đổi đồng thời bộ phân loại, đặc trưng, cách đặt trọng số và quy tắc phát hiện nên chỉ so sánh toàn hệ thống.
+
+**Câu hỏi chính.** Khi điểm lớp dao động, quy tắc giữ trạng thái có giảm việc cắt một sự kiện thành nhiều đoạn? Cùng một mô hình ET, cùng điểm dự đoán, so sánh phát trực tiếp với giữ trạng thái (ET-hold). Điều kiện xác nhận lợi ích là ET-hold có Macro-F1 sự kiện trung bình đều năm người cao hơn ET và số báo sai gộp trên mỗi giờ chấm không tăng. Công bố cả hai mô hình dù kết quả thế nào. Độ trễ, tỷ lệ phát hiện theo lớp và hiệu quả trên từng người là chỉ số bổ sung. Đánh giá thêm ở IoU 0,1 và 0,5 để xem độ nhạy, giữ 0,3 là chính.
+
+- Huấn luyện theo từng lượt của V2, chỉ dùng mốc đã có nhãn của ba người train. Mọi đầu vào là 20 mốc SMC đã lọc, trên lưới 10 Hz, bước 0,2 giây. Ngoài 63 đặc trưng cũ, thêm trung bình, độ lệch chuẩn, trung bình độ lớn và độ lệch giữa phần gần và phần trước cho 4 và 10 mẫu cuối cùng, cùng các giá trị tức thời. Tổng 117 cột. Không dùng nhãn ở mốc sau để tạo đặc trưng, kể cả chọn vùng dự đoán.
+- ExtraTreesClassifier 240 cây, max_depth 18, min_samples_leaf 6, max_features sqrt, seed 42. Trọng số mẫu tỷ lệ nghịch căn bậc hai số mốc đã biết của người đó, tiếp đó chuẩn hóa tổng trọng số mỗi lớp bằng nhau trên train. Tránh để một người có nhiều dữ liệu hoặc nền quyết định toàn bộ phép học.
+- ET phát lớp sự kiện có điểm cao nhất trong ba lớp nếu đạt ngưỡng, còn lại là nền. ET-hold khởi phát giống ET. Khi đang phát một lớp, tiếp tục nếu điểm lớp đó còn bằng ít nhất nửa ngưỡng, nếu không cho phép giữ thêm tối đa hai bước 0,2 giây liên tiếp dưới ngưỡng thấp. Chuyển ngay khi một lớp mục tiêu khác cao nhất và đạt ngưỡng khởi phát. Không dùng quyết định tương lai, không lùi thời gian thông báo. Xóa trạng thái khi đổi phiên, đoạn hoặc mất mốc. Vùng thiếu nhãn được che khi chấm, không dùng ranh giới nhãn để xóa trạng thái.
+- Thử ngưỡng chung cho ba lớp từ 0,15 đến 0,60 cách 0,05. Chọn riêng mỗi quy tắc mỗi lượt theo Macro-F1 sự kiện cao nhất trên người validation, hòa thì ưu tiên ít báo sai rồi ngưỡng cao hơn. Để tách tác động của giữ trạng thái và đổi ngưỡng, ghi thêm so sánh validation tại cùng ngưỡng. Không đổi thiết kế theo điểm kiểm thử.
+- Khóa cả năm mô hình, mã nguồn, ngưỡng và dữ liệu trước khi đánh giá ET trên người giữ lại. Chấm đúng mốc của RF và LR cũ theo quy tắc ghép một đối một. Không thay mô hình mặc định bằng kết quả bổ sung.
+
+## Dải sai số dự báo
+
+**Câu hỏi.** Dải đối xứng dựa trên phân vị 90% lỗi tuyệt đối của người xác thực có bao phủ gần 90% quan sát của người kiểm thử ở cả ba khoảng không? Đánh dấu lệch đáng kể về mặt thực hành nếu tỷ lệ của một người ở bất kỳ khoảng nào nằm ngoài 85–95%. Đây là ngưỡng mô tả, không phải kiểm định thống kê. Giữ LSTM sáu kênh seed 42 và toàn bộ checkpoint V2. Dùng phân vị thực nghiệm phương pháp higher riêng từng lượt và khoảng dự báo. Ghi số mốc dùng hiệu chỉnh, độ rộng, tỷ lệ bao phủ theo người, gộp mốc và theo nhãn ở đích. Đóng băng toàn bộ 15 bán kính trước khi tính độ phủ. Không dùng người kiểm thử để nới dải. Mốc chồng lấn, người thay đổi và tập xác thực đã dùng chọn epoch nên không tuyên bố bảo đảm xác suất.

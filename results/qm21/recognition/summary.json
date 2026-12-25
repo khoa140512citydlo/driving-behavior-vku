@@ -1,0 +1,13 @@
+{
+  "key": "a9eeb2ed8f0ab76cc19374018b3bde3150d84ba5c9f4ab3b734a6dad3cc8542e",
+  "files": {
+    "predictions.parquet": "ce01800276bcfa415fa8cff6b494717aa2db85e3f1d0f17365e9f7307abc481d",
+    "events.csv": "12ed8f328a11eef616031f21a67feef37d4bd0a0dc2e283e4b8556f363640cda",
+    "confusion.csv": "5f5e711325796e497659355a0a55b9b42501ff5d2ea6af34f56dd650c8f3c2e8",
+    "metrics.csv": "e45711054c2f226151f12626a940d3600a9d659e5669371954e57436a2747114",
+    "metrics_per_class.csv": "600d62b7902d3decaaf4f2f8a0d8c37282ffdb2f65271136b5a12e60487e8175",
+    "scores_by_driver.csv": "49b5d48674e57544f426d6aaefcc835f41b3db4eb9518d88491d84635473c002",
+    "opened.json": "95ac97cba1ef10240588669d96894e64ad5d65e015c47b048f75278a6c8bfed5"
+  },
+  "rows": 473060
+}

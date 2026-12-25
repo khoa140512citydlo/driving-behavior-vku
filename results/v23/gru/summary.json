@@ -1,0 +1,117 @@
+{
+  "base_run": "qmv1",
+  "exploratory": true,
+  "model": "GRU-6",
+  "outputs": {
+    "locked.json": "027e1eb30b4e41064fb73adb7a3e54ea4c7717a4af6e14e4d6e540c487cb244a",
+    "metrics.csv": "e90df2150607f4fa1d79db99ce3fa14e4ee050bba082ee09ec7772fd3d7a77db",
+    "pred_D1_42.parquet": "77523463ebccd9d50a7ffdd4738a4d07aadec5973e0374035b38fe38790d808c",
+    "pred_D1_43.parquet": "bfa75c44b1715dd2fab0a206e29fda2a13070abc1e9c37ff0f55916232ddb2eb",
+    "pred_D1_44.parquet": "268e5c6d7f5af05cd7557367acbd89767e77cc7850fa4dbaee5c1bb058566dba",
+    "pred_D2_42.parquet": "537064317deaf4133825c6195809f1ca6bced9e21afae8008f2a5b235923fb9f",
+    "pred_D2_43.parquet": "bb658281d4a12dc416b68a0af146e2a0bf0247ec43282752552a946c2268f49b",
+    "pred_D2_44.parquet": "e8ff9ea508a4713311a5364d2acc127e23bd57f9a486d0354a1e71d978b4bfd1",
+    "pred_D3_42.parquet": "aefa3e8cc4249ed453a84dd802aa69fad0a88aca459c014fa23c891a16a9ddf7",
+    "pred_D3_43.parquet": "efb1631335b146ed1135f850d195d81daf353b0d9bfcd058cf99f30a43310fb0",
+    "pred_D3_44.parquet": "d6bfd4fc4dcb2f75d31b4af199273a9bbf4592a93afe44b273a0b7b7ad6bd08b",
+    "pred_D4_42.parquet": "763912b8e2a2ce7c26f42a39985ab0d402a8952728d5a4a7266a2586f9fdcb26",
+    "pred_D4_43.parquet": "919d45cf7491f278d914e29561b2242b5589d0ef51637e6e05dc16a90da5cc7b",
+    "pred_D4_44.parquet": "f98f7ccd02c9c65fccebc31dd21ba9e1aeb487cbeaa52a6eff4976e964315732",
+    "pred_D5_42.parquet": "1ccbd334f99380789f9db2d775190ac005e3b5af8a6ab3881c2a74e483039d2a",
+    "pred_D5_43.parquet": "1b559306825b901d80f03587de7a2f2296ac8676d743954f8df0ab0ad3ab079f",
+    "pred_D5_44.parquet": "88750595478ed0800685ede074e9d0c43586ad1a34a32a7efcd222e9943ba2d1"
+  },
+  "results": [
+    {
+      "h": 5,
+      "mae": 0.25214686664776526,
+      "n": 470180,
+      "reference": {
+        "AR": 0.48873755935993773,
+        "ARIMA": 0.5101122078772825,
+        "LSTM-1": 0.49952448423649826,
+        "LSTM-6": 0.4813633277353188,
+        "Persistence": 0.5159569985615893
+      },
+      "rmse": 0.4717772632900809,
+      "scope": "macro",
+      "sd": 0.00334842864200589
+    },
+    {
+      "h": 5,
+      "mae": 0.26556028357905104,
+      "n": 470180,
+      "reference": {
+        "AR": 0.5215328092658141,
+        "ARIMA": 0.5465236564048334,
+        "LSTM-1": 0.5787698870068224,
+        "LSTM-6": 0.5602546010209496,
+        "Persistence": 0.5515280319332252
+      },
+      "rmse": 0.5429128429565372,
+      "scope": "pooled",
+      "sd": 0.005452168153729354
+    },
+    {
+      "h": 10,
+      "mae": 0.3427590809669212,
+      "n": 469780,
+      "reference": {
+        "AR": 0.6432625814148432,
+        "ARIMA": 0.6751758384808487,
+        "LSTM-1": 0.6371839531178597,
+        "LSTM-6": 0.61863164408057,
+        "Persistence": 0.7020330812746151
+      },
+      "rmse": 0.6122408119477974,
+      "scope": "macro",
+      "sd": 0.004008900199758037
+    },
+    {
+      "h": 10,
+      "mae": 0.35950145687317975,
+      "n": 469780,
+      "reference": {
+        "AR": 0.6841197727752796,
+        "ARIMA": 0.7220626065610493,
+        "LSTM-1": 0.7151653301009664,
+        "LSTM-6": 0.6921559176128748,
+        "Persistence": 0.7475869413499832
+      },
+      "rmse": 0.6811080312093071,
+      "scope": "pooled",
+      "sd": 0.00735641333297062
+    },
+    {
+      "h": 20,
+      "mae": 0.44768083102575723,
+      "n": 468980,
+      "reference": {
+        "AR": 0.7799142283990252,
+        "ARIMA": 0.8195049046230911,
+        "LSTM-1": 0.7683962309559914,
+        "LSTM-6": 0.7483027212585552,
+        "Persistence": 0.9137159416725934
+      },
+      "rmse": 0.7446735707908458,
+      "scope": "macro",
+      "sd": 0.0054996164449013
+    },
+    {
+      "h": 20,
+      "mae": 0.46206979979325297,
+      "n": 468980,
+      "reference": {
+        "AR": 0.8198234950214801,
+        "ARIMA": 0.8653041910051587,
+        "LSTM-1": 0.8369118067155868,
+        "LSTM-6": 0.8130526176651732,
+        "Persistence": 0.9551716075802752
+      },
+      "rmse": 0.8078519149110757,
+      "scope": "pooled",
+      "sd": 0.008294844932851715
+    }
+  ],
+  "version": "2.3"
+}

@@ -1,0 +1,55 @@
+/* Shared reading cues on the four results pages, including compact projectors. */
+.metric-block22 {
+  display:grid;
+  gap:16px;
+  min-width:0;
+}
+.insight22 {
+  min-width:0;
+  color:#183a60;
+  font-size:clamp(15px,1.1vw,18px);
+  font-weight:540;
+  line-height:1.6;
+  background:#edf5ff;
+  border-inline-start:4px solid #165ec9;
+  padding:12px 18px;
+  border-radius:0 10px 10px 0;
+  overflow-wrap:anywhere;
+}
+.insight22 b,.insight22 strong { font-weight:800; color:#104d9f }
+.insight22 > div { margin-block:4px }
+.panel .insight22 { margin-bottom:15px }
+:is(.screen-compare,.screen-recognition,.screen-lab,.screen-forecast) :is(.tabs button,.plain,.link,.icon-button,select,.matrix button) {
+  min-height:44px;
+}
+:is(.screen-compare,.screen-recognition,.screen-lab,.screen-forecast) :is(.body-copy,.mini-note,.note,.lab-explain,.caption,.event-cta p) {
+  font-size:clamp(14px,1.05vw,17px);
+  line-height:1.55;
+}
+:is(.screen-compare,.screen-recognition,.screen-lab,.screen-forecast) :is(th,td,.interval-readout,.event-timeline,.coverage-axis) {
+  font-size:clamp(13px,1.02vw,16px);
+}
+.screen-lab .coverage-row small {display:block; font-size:12px; white-space:normal}
+.screen-lab .coverage-row>div:last-child i {background:#4374a5}
+.screen-lab .event-timeline>div:nth-child(3) i {background:#4374a5}
+.screen-lab .event-timeline>div .event-lane i.short-call22 {
+  background:#fff0dc;
+  border:2px dashed #9a4106;
+  box-sizing:border-box;
+}
+.screen-lab .event-lane { min-height:14px }
+.screen-lab .event-timeline > div > span:last-child {overflow-wrap:anywhere}
+.screen-recognition .matrix :is(th,td){text-align:center}
+.screen-recognition .matrix tbody th{text-align:left}
+.screen-recognition .matrix button { font-variant-numeric:tabular-nums }
+@media(min-width:1050px){
+  .screen-lab .event-timeline>div{grid-template-columns:78px 171px minmax(80px,1fr) 208px}
+}
+@media(max-width:650px){
+  .insight22 {padding:11px 12px;font-size:15px}
+  .screen-compare .controls > .plain {white-space:normal}
+  .screen-lab .coverage-axis {grid-template-columns:minmax(52px,.75fr) 1fr 1fr;gap:7px}
+  .screen-lab .coverage-row small {font-size:11px;overflow-wrap:anywhere}
+  .screen-lab .interval-readout {display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+  .screen-lab .interval-readout b {overflow-wrap:anywhere}
+}

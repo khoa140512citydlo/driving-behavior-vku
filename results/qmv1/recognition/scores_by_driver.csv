@@ -1,0 +1,7 @@
+﻿run_id,dataset,seed,partition,model,unit,drivers,support,macro_f1,accuracy
+qmv1,Q-Motion V1,42,test,Majority,window,5,40130,0.23349478063868254,0.8769785797114794
+qmv1,Q-Motion V1,42,test,Majority,event,5,226,0.0,
+qmv1,Q-Motion V1,42,test,LR,window,5,40130,0.4379153585764207,0.7943244151060834
+qmv1,Q-Motion V1,42,test,LR,event,5,226,0.17709682435065593,
+qmv1,Q-Motion V1,42,test,RF,window,5,40130,0.40319966402129614,0.8840967262912546
+qmv1,Q-Motion V1,42,test,RF,event,5,226,0.17616771878479265,

@@ -1,0 +1,27 @@
+.drive-illo{
+  display:block;
+  width:100%;
+  max-height:100%;
+  height:auto;
+  aspect-ratio:600/430;
+  overflow:hidden;
+}
+.drive-illo-axes text{font-family:inherit}
+@media (prefers-reduced-motion:no-preference){
+  .drive-illo-axes .drive-illo-turn{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:drive-illo-turn-in .42s cubic-bezier(.21,.7,.34,1) both;
+  }
+  .drive-illo-axes .drive-illo-vector{
+    animation:drive-illo-expand .33s cubic-bezier(.21,.7,.34,1) both;
+  }
+}
+@keyframes drive-illo-turn-in{
+  from{opacity:0;transform:scale(.86) rotate(-12deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes drive-illo-expand{
+  from{opacity:.45;transform:scaleX(.86)}
+  to{opacity:1;transform:scaleX(1)}
+}

@@ -1,0 +1,39 @@
+{
+  "run_id": "qmv1",
+  "session": "20240730_Aggressive_ami_db_2_46680",
+  "driver": "D1",
+  "example": {
+    "kind": "brake",
+    "session": "20240730_Aggressive_ami_db_2_46680",
+    "model": "RF",
+    "idx": 2467,
+    "y": 2,
+    "pred": 2,
+    "raw": 0.15625,
+    "filtered": -2.2885111941518765
+  },
+  "origin_s": 246.7,
+  "latest_input_s": 246.697987,
+  "source_path": "data/original_data/2024-07-30/Aggressive Driving/ami_db_2/acc_46680_SMC.csv",
+  "recognition_range": [
+    244.8,
+    246.7
+  ],
+  "forecast_range": [
+    241.8,
+    246.7
+  ],
+  "event": [
+    245.9,
+    247.5
+  ],
+  "announced_s": 246.7,
+  "predicted_event": [
+    246.7,
+    248.5
+  ],
+  "intersection": 0.8000000000000114,
+  "union": 2.5999999999999943,
+  "iou": 0.30769230769231276,
+  "delay_s": 0.8
+}

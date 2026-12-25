@@ -1,0 +1,5 @@
+﻿run_id,dataset,seed,partition,model,unit,drivers,support,macro_f1,accuracy
+qm21,Q-Motion V1,42,test,ET,window,5,40130,0.5393411264041145,0.8683073069866694
+qm21,Q-Motion V1,42,test,ET,event,5,226,0.32701096620355846,
+qm21,Q-Motion V1,42,test,ET-hold,window,5,40130,0.5222745601239144,0.8014041749765191
+qm21,Q-Motion V1,42,test,ET-hold,event,5,226,0.4269523505262308,

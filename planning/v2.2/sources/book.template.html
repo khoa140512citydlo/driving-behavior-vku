@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:">
+<title>Đọc biểu đồ · Driving Behavior</title>
+<!-- @@LICENSE@@ -->
+<style>@@FONT@@
+@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">@@MARK@@ Driving Behavior <span>Sổ tay trình bày</span></div>
+  <div class="tools">
+    <button id="route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></svg>Lộ trình</button>
+    <button id="terms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Thuật ngữ</button>
+  </div>
+</div></header>
+<div class="wrap">
+<nav aria-label="Chọn biểu đồ" id="steps"></nav>
+<main id="scene"></main>
+<footer>
+ <button id="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3v4l5-4h8a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z M7 9h10M7 13h6"/></svg>Gợi ý nói</button>
+ <div class="pager"><button id="prev" aria-label="Cảnh trước">←</button><button id="next"></button></div>
+</footer>
+<div class="source"><span>Q-Motion V1 · 5 tài xế trên 1 xe · 80 chuyến, 12 chuyến có nhãn</span><button id="data">Nguồn và giới hạn</button></div>
+</div>
+<dialog aria-labelledby="heading"><div class="modalhead"><h2 id="heading"></h2><button id="close" aria-label="Đóng">×</button></div><div id="content"></div></dialog>
+<noscript>Bật JavaScript để đọc các biểu đồ trong sổ tay.</noscript>
+<script type="application/json" id="dataset">@@INPUT@@</script>
+<script>@@CODE@@</script>
+</body>
+</html>

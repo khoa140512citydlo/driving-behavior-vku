@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi" data-type="software" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driving Behavior · Trình bày nghiên cứu cảm biến điện thoại</title>
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta name="description" content="Dùng một chuyến đi của Q-Motion để minh họa nhận dạng phanh và dự báo gia tốc X từ cảm biến điện thoại.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Cảm biến điện thoại khi lái xe">
+<meta property="og:description" content="Từ một lần phanh đến kết quả dự báo trên năm tài xế.">
+<link rel="icon" href="@@MARK@@">
+<!-- @@LICENSE@@ -->
+<style>
+@@FONTS@@
+:root{--ink:#102746;--muted:#425a76;--blue:#0955c9;--line:#d7e1ef;--pale:#f1f6fe;--rust:#a74408;--green:#006d56;--gap:clamp(18px,4.8vw,80px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:500 18px/1.52 'Manrope Variable','Segoe UI',sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{width:min(100% - 2 * var(--gap),1320px);margin-inline:auto}
+button,a{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;min-width:46px;border:1px solid transparent;padding:9px 14px;background:none;font-weight:730;font-size:16px;line-height:1.35;cursor:pointer;border-radius:11px;transition:transform .16s,background .16s,border-color .16s}
+button:hover{background:var(--pale);transform:translateY(-1px)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button:disabled{pointer-events:none;color:#8392a7}
+[hidden]{display:none!important}
+.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:fixed;left:20px;top:-100px;z-index:6;background:white;padding:12px}
+.skip:focus{top:16px}
+header{border-bottom:1px solid var(--line)}
+.head,.group,.brand,.bar,.controls,.caption,.pair,.cap,.row{display:flex;align-items:center}
+.head,.bar,.caption,.pair,.cap,.row{justify-content:space-between}
+.group,.controls{gap:10px}
+.head{min-height:80px}
+.brand{gap:11px;font-weight:820;letter-spacing:-.045em;font-size:22px;white-space:nowrap}
+.brand img{width:35px;height:35px}
+.square{padding:8px}
+.group .square,#back{border-color:var(--line)}
+#agenda{font-size:16px}
+main{outline:0}
+.frame{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100svh}
+.scene-content{flex:1;display:flex;align-items:center;padding-block:clamp(26px,4.2vh,56px)}
+.stage{display:grid;width:100%;grid-template-columns:1fr 1fr;align-items:start;gap:24px}
+#copy{padding-right:clamp(15px,3.4vw,56px)}
+.eyebrow{color:var(--blue);font-size:15px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 21px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(35px,3.7vw,58px);line-height:1.14;font-weight:800;letter-spacing:-.043em;text-wrap:balance}
+body[data-step="0"] h1{font-size:clamp(38px,4.3vw,66px)}
+.lead{font-size:clamp(18px,1.57vw,23px);line-height:1.55;color:var(--muted);margin-top:21px;text-wrap:pretty}
+.lead b{color:var(--ink)}
+.emphasis{margin-top:32px;font-size:clamp(17px,1.34vw,20px);line-height:1.5;max-width:29em}
+.emphasis strong{display:block;font-size:clamp(29px,3vw,49px);letter-spacing:-.04em;line-height:1.2;color:var(--blue);margin-bottom:7px;font-weight:810}
+.emphasis small{font-weight:720;font-size:.57em;letter-spacing:0}
+.emphasis .scope{font-size:clamp(22px,1.8vw,28px);color:var(--ink);letter-spacing:-.03em}
+.emphasis .warn{color:var(--rust)}
+.visual{border:1px solid #d7e4f6;background:var(--pale);border-radius:24px;padding:clamp(22px,2.7vw,43px);min-height:clamp(395px,36vw,502px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-width:0}
+.caption{gap:8px;align-items:flex-start;flex-wrap:wrap}
+.cap-title{font-size:clamp(18px,1.5vw,24px);font-weight:790;letter-spacing:-.022em;line-height:1.35}
+.detail{color:var(--muted);font-size:clamp(15px,1.2vw,18px);margin-top:5px;font-weight:590}
+.legend{display:flex;gap:24px;align-items:center;flex-wrap:wrap;font-size:16px;color:var(--muted);font-weight:670}
+.legend span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.line{width:26px;height:4px;background:var(--blue);border-radius:3px}
+.diamond{width:12px;height:12px;background:var(--rust);transform:rotate(45deg);margin:0 4px}
+#graph{display:block;width:100%;height:auto;overflow:visible;font-variant-numeric:tabular-nums}
+#graph text{font-family:inherit;font-size:17px;font-weight:680}
+.chart .callout{display:inline-flex;align-items:center;gap:8px;line-height:1.2;padding:9px 12px;font-size:15px;font-weight:760;color:var(--green);background:#dcf3ea;border-radius:8px}
+.chart .callout:before{content:"";width:9px;height:9px;background:currentColor;border-radius:50%}
+.comp{display:grid;gap:24px}
+.row{gap:10px;font-size:clamp(17px,1.43vw,22px);font-weight:680;line-height:1.35}
+.row b{letter-spacing:-.02em;white-space:nowrap}
+.track{position:relative;background:#dbe5f3;height:19px;border-radius:5px;margin-top:10px}
+.track i{display:block;height:100%;border-radius:5px;background:#627b97}
+.best .track i{background:var(--blue)}
+.best .row{color:var(--blue);font-weight:800}
+.axes{display:flex;justify-content:space-between;color:var(--muted);font-size:15px}
+.axes span:last-child{text-align:right}
+.metric .row{align-items:flex-end}
+.metric .row b{font-size:clamp(26px,2.4vw,38px);line-height:1.1;letter-spacing:-.045em;color:var(--blue)}
+.metric .track{height:23px}
+.metric .track i{background:var(--blue)}
+.metric .detail{margin-top:8px}
+.metric.risk .track i{background:#b95213}
+.metric.risk .row b{color:var(--rust)}
+.target{position:absolute;top:-6px;bottom:-6px;left:90%;border-left:3px dashed var(--ink)}
+.notes{padding-left:12px;border-left:3px solid var(--blue);color:#314d70;font-size:clamp(16px,1.25vw,20px);font-weight:620}
+.bar{border-top:1px solid var(--line);padding-block:24px;gap:18px}
+#next{min-height:52px;font-size:17px;background:var(--blue);padding:12px 21px;color:white;gap:16px}
+#next:hover{background:#0643a3}
+#back{min-height:52px;min-width:52px}
+.bar .quiet{padding-inline:10px;color:#273f60}
+.count{font-size:15px;font-weight:750;color:var(--muted);margin-right:10px;white-space:nowrap}
+.count b{color:var(--blue)}
+#progress{display:flex;gap:5px;margin-right:4px}
+#progress i{width:clamp(14px,1.8vw,28px);height:5px;border-radius:4px;background:#dce4ef}
+#progress .seen{background:var(--blue)}
+dialog{width:min(575px,94%);max-height:87svh;background:#fff;color:var(--ink);padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 80px #0718362c}
+dialog::backdrop{background:#081c3a73}
+dialog h2{font-weight:800;font-size:26px;line-height:1.3;letter-spacing:-.03em}
+dialog p{margin-top:16px}dialog .cap{gap:8px}
+dialog .detail{margin-top:18px}dialog strong{color:var(--blue)}
+dialog .route{width:100%;justify-content:flex-start;font-size:17px;text-align:left;min-height:50px}
+.route[aria-current]{background:var(--pale);color:var(--blue)}
+.route b{min-width:31px;font-variant-numeric:tabular-nums;color:var(--blue)}
+.agenda{display:grid;gap:4px;margin-top:16px}
+.settings{display:flex;gap:8px;margin-top:16px}.settings button{border-color:var(--line);flex:auto}
+.settings [aria-pressed=true]{background:var(--blue);color:white}
+.agenda .route:first-child{margin-top:0}
+@keyframes enter{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){[data-enter]{animation:enter .23s ease-out both}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:1100px){
+:root{--gap:3.8vw}#copy{padding-right:14px}
+.head{min-height:72px}
+.visual{padding:23px;gap:18px;min-height:370px}.chart .callout{font-size:14px}
+.bar{padding-block:17px}.controls{gap:7px}.emphasis{margin-top:23px}
+#progress{display:none}.bar .quiet{padding-inline:7px}
+}
+@media(max-height:730px) and (min-width:901px){
+.head{min-height:62px}.scene-content{padding-block:18px}.visual{min-height:334px;padding:20px 26px;gap:10px}
+#graph{max-height:32vh}.bar{padding-block:12px}.emphasis{margin-top:16px}.lead{margin-top:15px}
+h1,body[data-step="0"] h1{font-size:clamp(32px,3.4vw,49px)}.eyebrow{margin-bottom:12px}
+.comp{gap:16px}
+}
+@media(max-width:900px){
+:root{--gap:clamp(18px,5vw,40px)}
+.wrap{max-width:690px}.stage{display:flex;flex-direction:column;align-items:stretch;gap:28px}#copy{padding-right:0}
+.visual{padding:26px;min-height:320px;gap:16px}
+.eyebrow{margin-bottom:12px}h1,body[data-step="0"] h1{font-size:clamp(33px,5.4vw,44px)}
+.lead{margin-top:12px;font-size:19px}
+.emphasis{margin-top:14px}.emphasis strong{font-size:30px;margin-bottom:3px}
+.emphasis strong.scope{font-size:22px}.scene-content{padding-block:25px}
+.bar{flex-wrap:wrap}.count{display:none}#next{font-size:16px;gap:8px;padding-inline:14px}
+#graph{max-height:270px}.bar .quiet{padding:8px;font-size:15px}
+}
+@media(max-width:720px){
+.head{min-height:65px}.head .group{gap:5px}
+.brand{font-size:18px;gap:7px}.brand img{width:28px;height:28px}
+#agenda{padding:8px}#agenda span{display:none}
+.controls{gap:6px}.bar{justify-content:center;gap:8px;padding-block:10px 16px}
+.bar .controls{width:100%;justify-content:space-between}.move{order:-1}
+#next{flex:1}#progress{display:none}
+.visual{gap:12px;min-height:0;padding:16px 20px;border-radius:18px}
+.stage{gap:16px}.eyebrow{font-size:13px;margin-bottom:9px}
+.lead{font-size:17px}.emphasis{font-size:16px}
+.emphasis strong.scope{font-size:20px}.emphasis strong{font-size:27px}
+.legend{font-size:14px;gap:14px}.chart .callout{display:none}
+.bar .quiet{font-size:14px;gap:6px}
+.metric .row{font-size:16px}.metric .row b{font-size:25px}.row{font-size:16px}
+.comp{gap:19px}.track{height:15px}.metric .track{height:17px}
+.detail,.notes{font-size:15px}.scene-content{padding-block:12px}
+h1,body[data-step="0"] h1{font-size:clamp(27px,7.6vw,35px)}
+dialog{font-size:16px}
+}
+@media(max-width:365px){
+:root{--gap:14px}.brand{font-size:16px}.bar .quiet{padding-inline:5px}
+.bar .quiet svg{display:none}.visual{padding:15px}.lead{font-size:16px}.legend{font-size:13px}.legend .line{width:17px}
+.metric .row{flex-wrap:wrap}.row{font-size:15px}.metric .row b{font-size:22px}.chart .detail{font-size:14px}
+}
+</style>
+</head>
+<body data-step="0">
+<main><section class="hero" aria-labelledby="question"><div class="wrap frame">
+<header><a href="#screen" class="skip">Đến nội dung</a><div class="head">
+<div class="brand"><img src="@@MARK@@" alt="" width="35" height="35">Driving Behavior</div>
+<div class="group"><button id="agenda" aria-label="Nội dung và thời lượng" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" /></svg><span>Nội dung</span></button>
+<button id="full" class="square" title="Toàn màn hình" aria-label="Toàn màn hình"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div>
+</div></header>
+<div id="screen" tabindex="-1" class="scene-content" data-enter><div class="stage">
+<div id="copy" aria-live="polite" aria-atomic="true">
+<p class="eyebrow" id="topic">Q-Motion · Cảm biến điện thoại</p>
+<h1 id="question">Điện thoại ghi lại gì khi lái xe?</h1>
+<p id="lead" class="lead">Từ chuyển động của điện thoại, mô hình có nhận ra lúc xe phanh và dự báo được gia tốc sau một giây?</p>
+<div class="emphasis" id="answer"><strong class="scope">@@TRIPS@@ chuyến · @@DRIVERS@@ người · 1 xe</strong>Chỉ @@LABELED@@ chuyến có nhãn sự kiện.</div>
+</div>
+<div class="visual chart" id="visual"><noscript>Bật JavaScript để xem tín hiệu của chuyến đi.</noscript></div>
+</div></div>
+<div class="bar">
+<div class="controls">
+<button id="speak" class="quiet" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3zM8 9h8M8 13h5"/></svg>Gợi ý nói</button>
+<button id="explain" class="quiet" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.7 2.5C12.5 12.2 12 12.5 12 14m0 3h.01"/></svg>Giảng viên hỏi</button>
+</div>
+<div class="controls move">
+<span id="progress" aria-hidden="true"></span><span class="count" id="count"></span>
+<button class="square" id="back" title="Quay lại" aria-label="Quay lại"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<button id="next"><span id="action">Xem dự báo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div>
+</div>
+</div></section></main>
+<dialog id="popup" aria-labelledby="modal-title"><div class="cap"><h2 id="modal-title"></h2><button aria-label="Đóng" id="close" class="square" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="inside"></div></dialog>
+<script>
+'use strict'
+const d=@@DATA@@
+const {demo:m,events:e,scores:s,coverage:c}=d
+const $=id=>document.getElementById(id)
+const fmt=(x,p=0)=>x.toLocaleString('vi-VN',{minimumFractionDigits:p,maximumFractionDigits:p}).replace('-','−')
+const pct=(x,n,p=1)=>fmt(x*100/n,p)+'%'
+const clock=t=>[Math.floor(t/600),Math.floor(t/10)%60].map(n=>String(n).padStart(2,'0')).join(':')+','+t%10
+const units='<small>m/s²</small>'
+const issue=clock(m.origin), target=clock(m.target)
+const topics=['Dữ liệu','Một dự báo','So sánh','Nhận dạng','Kết luận']
+const names=['LSTM 6 kênh','Tự hồi quy (AR)','Giữ giá trị cuối']
+const steps=['Mở đầu','Dự báo gia tốc','So sánh mô hình','Nhận dạng sự kiện','Giới hạn']
+const T=['Điện thoại ghi lại gì khi lái xe?','Sau một giây, gia tốc X là bao nhiêu?','Mô hình nào dự báo sát hơn?','Mô hình tìm được bao nhiêu sự kiện?','Khi phanh, dự báo còn đáng tin đến đâu?']
+const intro=$('lead').innerHTML,scope=$('answer').innerHTML
+let short=false,pos=0
+// Each pair is [chapter, result revealed or alternative aggregation].
+const route=()=>short?[[0,0],[2,0],[2,1],[3,0],[4,0]]:[[0,0],[1,0],[1,1],[2,0],[2,1],[3,0],[4,0]]
+const chapters=()=>short?[0,2,3,4]:[0,1,2,3,4]
+const details=(title,sub)=>'<div><div class="cap-title">'+title+'</div><div class="detail">'+sub+'</div></div>'
+function lineChart(forecast,revealed){
+ const small=matchMedia('(max-width:720px)').matches
+ const W=small?350:600,H=small?245:298
+ const x0=small?28:39, x1=W-(forecast?32:14), t=34, b=H-38
+ const x=i=>x0+(x1-x0)*i/(forecast?59:49),y=v=>t+(b-t)*(2-v)/10
+ const mark=(i,v,color)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="6.2" stroke="#fff" stroke-width="2.5" fill="'+color+'"/>'
+ const text=(xx,yy,label,anchor='middle',ink='#425a76')=>'<text x="'+xx+'" y="'+yy+'" fill="'+ink+'" text-anchor="'+anchor+'" style="font-size:'+(small?14:18)+'px">'+label+'</text>'
+ const line=(a,b,c,d,color,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="1.5" stroke-dasharray="'+dash+'"/>'
+ const rect=(a,b,fill)=>'<rect x="'+a+'" y="'+t+'" width="'+(b-a)+'" height="'+(y(-8)-t)+'" fill="'+fill+'"/>'
+ const v=m.values.slice(0,revealed?60:50)
+ const desc='Gia tốc X đo được tại '+issue+' là '+fmt(m.values[49],3)+' m/s².'+
+  (forecast?' Dự báo tại '+target+' là '+fmt(m.pred,3)+' m/s².':' Tài xế đang phanh theo nhãn tham chiếu.')+
+  (revealed?' Số đo tại đích là '+fmt(m.observed,3)+' m/s².':'')
+ let svg='<svg viewBox="0 0 '+W+' '+H+'" id="graph" role="img" aria-label="'+desc+'">'
+ if(forecast)svg+=rect(x(49),x(59),'#fcebdc')
+ for(const a of [2,0,-2,-4,-6,-8])svg+=line(x0,y(a),x1,y(a),a?'#d1ddea':'#92a8c0')+text(x0-10,y(a)+6,fmt(a),'end')
+ const ticks=small?(forecast?[0,24,49,59]:[0,24,49]):(forecast?[0,16,32,49,59]:[0,15,32,49])
+ for(const i of ticks)svg+=text(x(i)+(i===59?14:0),b+28,clock(m.origin-49+i),i===0?'start':i===49?'end':'middle')
+ svg+='<polyline fill="none" stroke="#0955c9" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" points="'+v.map((a,i)=>x(i)+','+y(a)).join(' ')+'"/>'
+ svg+=line(x(49),t,x(49),b,'#16416d','6 5')+mark(49,v[49],'#0955c9')
+ svg+=text(x(49)-(forecast?10:0),19,forecast?'Lúc phát':'Đang phanh','end','#0a466c')
+ if(forecast){
+  const a=x(59), p=y(m.pred)
+  svg+=text(a,19,'Đích','middle','#9a4109')
+  if(revealed)svg+=line(a,p,a,y(m.observed),'#a74408','4 3')+mark(59,m.observed,'#0955c9')
+  svg+='<path d="M'+a+' '+(p-9)+'l9 9-9 9-9-9Z" fill="#ac4808" stroke="white" stroke-width="2"/>'
+ }
+ return '<div class="caption">'+details('Gia tốc X của điện thoại · m/s²',m.driver+' · Chuyến '+m.trip+' · '+(revealed?target:issue))+
+  (forecast?'':'<span class="callout">RF nhận ra phanh</span>')+'</div>'+svg+'</svg><div class="legend"><span><i class="line"></i>Số đo sau lọc</span>'+
+  (forecast?'<span><i class="diamond"></i>Dự báo</span>':'<span>10 mẫu mỗi giây</span>')+'</div>'
+}
+function bars(values,pooled){
+ return details('Sai số RMSE · m/s²','Thanh ngắn hơn là tốt hơn.')+'<div class="comp">'+values.map((v,i)=>
+ '<div class="'+(v===Math.min(...values)?'best':'')+'"><div class="row"><span>'+names[i]+'</span><b>'+fmt(v,4)+'</b></div><div class="track"><i style="width:'+v*125+'%"></i></div></div>'
+ ).join('')+'<div class="axes"><span>0</span><span>0,8 m/s²</span></div></div>'+
+ '<div class="notes">'+(pooled?'Mỗi mốc có trọng số như nhau.':'Mỗi tài xế có trọng số như nhau.')+'</div>'
+}
+function strip(title,hits,n,desc,goal=false,risk=false){
+ return '<div class="metric '+(risk?'risk':'')+'"><div class="row"><span>'+title+'</span><b>'+pct(hits,n)+'</b></div><div class="track"><i style="width:'+hits*100/n+'%"></i>'+(goal?'<span class="target"></span>':'')+'</div><div class="detail">'+desc+'</div></div>'
+}
+function render(){
+ const seq=route(),[page,alt]=seq[pos],current=chapters().indexOf(page)+1,total=chapters().length
+ const vals=alt?s.pooled:s.macro
+ const winner=names[vals.indexOf(Math.min(...vals))]
+ let lead,answer,visual,action
+ switch(page){
+ case 0:
+  lead=intro;answer=scope;visual=lineChart(false,false);action=short?'So sánh mô hình':'Xem dự báo';break
+ case 1:
+  lead=alt?'Lúc <b>'+target+'</b>, điện thoại đo được <b>'+fmt(m.observed,3)+' m/s²</b>. Mô hình đã dự báo '+fmt(m.pred,3)+' m/s².':'Lúc <b>'+issue+'</b>, LSTM dùng 50 mẫu gần nhất để dự báo cho <b>'+target+'</b>.'
+  answer=alt?'<strong>Lệch '+fmt(m.error,3)+' '+units+'</strong>Đây là sai số của một lần dự báo.':'<strong class="warn">'+fmt(m.pred,3)+' '+units+'</strong>Hình thoi màu cam là dự báo tại đích.'
+  visual=lineChart(true,alt);action=alt?'So sánh mô hình':'Xem số đo sau 1 giây';break
+ case 2:
+  lead=alt?'Khi gộp <b>'+fmt(s.n)+' mốc</b>, tài xế D2 đóng góp '+pct(s.d2,s.n)+' số mốc và ảnh hưởng nhiều hơn đến kết quả.':'Tính sai số dự báo trước <b>1 giây</b> riêng cho từng tài xế, rồi lấy trung bình '+fmt(d.drivers)+' người.'
+  answer='<strong>'+winner+'</strong>Sai số thấp nhất trong ba mô hình khi '+(alt?'gộp tất cả các mốc.':'tính đều từng người.')
+  visual=bars(vals,alt);action=alt?'Xem nhận dạng':'Thử gộp các mốc';break
+ case 3:
+  lead='Trên '+d.labeled+' chuyến có nhãn, mô hình ET-hold tìm được <b>'+e.hits+' trong '+e.total+' sự kiện</b> tăng tốc, phanh và vào cua.'
+  answer='<strong>'+e.missed+' lần bỏ sót</strong>Còn '+e.false+' lần mô hình báo nhưng không ghép được với nhãn.'
+  visual=details('Cùng '+e.hits+' lần khớp, hai cách tính','ET-hold · Thí nghiệm thăm dò')+
+   strip('Trong số sự kiện có nhãn',e.hits,e.total,e.hits+' / '+e.total+' sự kiện được tìm thấy')+
+   strip('Trong số lần mô hình báo',e.hits,e.reported,e.hits+' / '+e.reported+' lần báo khớp với nhãn')+
+   '<div class="notes">Chỉ tính trên '+fmt(e.minutes,3)+' phút đủ điều kiện chấm.</div>'
+  action='Đến kết luận';break
+ case 4:
+  lead='Dải dự báo chứa <b>'+pct(c.hits,c.n)+'</b> số đo trên toàn bộ các mốc. Khi xe phanh ở thời điểm cần dự báo, tỷ lệ này còn <b>'+pct(c.brakeHits,c.brakeN)+'</b>.'
+  answer='<strong class="scope">Cần thử trên xe khác</strong>Cả '+d.drivers+' người đều lái cùng một xe. Kết quả hiện tại chưa đủ để dùng làm cảnh báo.'
+  visual=details('Số đo nằm trong dải dự báo','LSTM 6 kênh · Dự báo trước 1 giây · Seed 42')+
+   strip('Tất cả các mốc',c.hits,c.n,fmt(c.hits)+' / '+fmt(c.n)+' mốc',true)+
+   strip('Đích có nhãn phanh',c.brakeHits,c.brakeN,fmt(c.brakeHits)+' / '+fmt(c.brakeN)+' mốc',true,true)+
+   '<div class="notes">Vạch đứt là mục tiêu hiệu chỉnh 90%.</div>'
+  action='Về mở đầu';break
+ }
+ document.body.dataset.step=page
+ $('topic').textContent=current+' / '+total+'  ·  '+topics[page]+(page===0?'   ·   Q-Motion':'')
+ $('question').textContent=T[page];$('lead').innerHTML=lead.replaceAll(' m/s²','&nbsp;m/s²');$('answer').innerHTML=answer
+ $('visual').className='visual'+(page<2?' chart':'')
+ $('visual').innerHTML=visual;$('action').textContent=action
+ $('count').innerHTML=short?'90 giây':'3 phút'
+ $('progress').innerHTML=chapters().map((v,i)=>'<i class="'+(i<current?'seen':'')+'"></i>').join('')
+ $('back').disabled=pos===0
+}
+function go(n){
+ pos=(n<0?0:n>=route().length?0:n)
+ render();window.scrollTo(0,0)
+}
+function show(title,html){
+ $('modal-title').textContent=title;$('inside').innerHTML=html
+ if(!$('popup').open)$('popup').showModal()
+}
+function agenda(){
+ const [ch]=route()[pos]
+ show('Nội dung trình bày','<div class="settings"><button data-fast="0" aria-pressed="'+!short+'">3 phút</button><button data-fast="1" aria-pressed="'+short+'">90 giây</button></div>'+
+ '<div class="agenda">'+chapters().map((i,k)=>'<button data-jump="'+i+'" class="route" '+(i===ch?'aria-current="step"':'')+'><b>0'+(k+1)+'</b>'+steps[i]+'</button>').join('')+'</div>'+
+ '<p class="detail">Dùng phím ← và → để lùi hoặc tiến. Nhấn Esc để đóng cửa sổ. Bài trình bày chỉ chuyển khi bạn thao tác.</p>'+
+ '<p class="detail"><b>Đề tài</b> · Phân tích chuỗi thời gian cảm biến điện thoại để nhận dạng sự kiện lái xe và dự báo ngắn hạn tín hiệu chuyển động</p>')
+}
+$('inside').onclick=ev=>{
+ const el=ev.target.closest('button');if(!el)return
+ if(el.dataset.jump!=null){
+  $('popup').close();go(route().findIndex(([chapter])=>chapter===+el.dataset.jump))
+ }else if(el.dataset.fast!=null){
+  const [ch,v]=route()[pos];short=el.dataset.fast==='1'
+  const newIndex=route().findIndex(([chapter,a])=>chapter===ch&&v===a)
+  go(newIndex<0?route().findIndex(([chapter])=>chapter>ch):newIndex)
+  agenda();$('inside').querySelector('[aria-pressed="true"]').focus()
+ }
+}
+function notes(){
+ const [i,alt]=route()[pos]
+ const p=[
+ 'Em dùng cảm biến điện thoại để trả lời hai câu hỏi. Mô hình có nhận ra sự kiện đang xảy ra và dự báo được chuyển động sau đó không? Ở vạch đứt, tài xế đang phanh theo nhãn của bộ dữ liệu.',
+ alt?'Số đo và dự báo cách nhau '+fmt(m.error,3)+' m/s². Một ví dụ cho thấy cách tính sai số. Để so các mô hình, em cần xem nhiều dự báo trên cùng tập mốc.':'Đường xanh dừng ở thời điểm phát. Hình thoi cam nằm phía trước một giây. Em sẽ cho hiện số đo tại đúng thời điểm đó.',
+ alt?'AR có sai số thấp hơn khi gộp mốc. Riêng D2 chiếm hơn 40% số mốc và AR dự báo tốt hơn LSTM trên người này.':'Ở một giây, LSTM sáu kênh có sai số nhỏ nhất nếu năm tài xế có trọng số bằng nhau. Bây giờ em sẽ đổi cách tính.',
+ 'Em chuyển sang nhận dạng sự kiện. Có '+e.total+' sự kiện được gán nhãn và '+e.reported+' lần mô hình báo. Chỉ '+e.hits+' lần ghép được. Hai tỷ lệ khác nhau vì mẫu số khác nhau.',
+ 'Kết quả chung có thể che khuất điểm yếu khi phanh. Mô hình nhận dạng còn báo nhầm nhiều. Em cần kiểm tra trên tài xế và xe mới trước khi đề xuất ứng dụng.'
+ ]
+ const seconds=short?[15,0,25,30,20]:[20,45,40,50,25]
+ show(steps[i]+' · '+seconds[i]+' giây','<p>'+p[i]+'</p><p class="detail">Thời lượng gợi ý cho cả màn. Nội dung này hiển thị trên máy chiếu.</p>')
+}
+function explain(){
+ const [i,alt]=route()[pos]
+ const qa=[
+ ['Vì sao chỉ chấm nhận dạng trên '+d.labeled+' chuyến?','Có '+fmt(d.samples)+' mốc sau xử lý ở 10 Hz. Dự báo cần số đo tại đích. Chấm một sự kiện còn cần nhãn tham chiếu. Chỉ '+d.labeled+' chuyến lái gấp có nhãn. Các chuyến còn lại chưa rõ nhãn.','Nhận dạng dùng 20 mẫu gần nhất, cập nhật mỗi 0,2 giây. Lúc '+issue+', nhãn tham chiếu và Random Forest đều ghi phanh. Chỉ nhìn giá trị âm của trục X chưa đủ để kết luận xe phanh.'],
+ ['Mô hình biết gì lúc phát dự báo?','LSTM sáu kênh, seed 42, dùng 50 mẫu của gia tốc kế và con quay hồi chuyển đến '+issue+'. Dự báo tại '+target+' là '+fmt(m.pred,4)+' m/s².',alt?'Số đo là '+fmt(m.observed,4)+' m/s². Tính độ lớn chênh lệch trước khi làm tròn được '+fmt(m.error,4)+' m/s². Nhãn lúc phát là phanh, lúc đến đích là nền.':'Số đo tại đích đang được ẩn. Cả ba mô hình so sánh trên mốc đủ 50 mẫu. Phương pháp giữ nguyên chỉ cần mẫu cuối, AR dùng số mẫu theo bậc đã chọn.'],
+ ['Vì sao thứ hạng có thể đổi?','RMSE là căn bậc hai của trung bình bình phương sai số. Lỗi lớn có ảnh hưởng mạnh. Mỗi lượt dùng ba người để học, một người xác thực và một người kiểm thử.','Tính đều theo người là lấy trung bình các RMSE cá nhân. Gộp mốc là tính một RMSE từ mọi sai số. D2 có '+fmt(s.d2)+' / '+fmt(s.n)+' mốc. Với LSTM, tính riêng cho seed 42, 43, 44 rồi bình quân.'],
+ ['Thế nào là một lần khớp?','Hai đoạn cùng lớp, cùng chuyến và vùng chấm phải có thời lượng giao chia cho thời lượng hợp từ 30% trở lên. Mỗi đoạn chỉ ghép một lần.','Tỷ lệ tìm thấy (Recall) = '+e.hits+' / '+e.total+'. Tỷ lệ báo đúng (Precision) = '+e.hits+' / '+e.reported+'. Random Forest ghép được '+e.rfHits+' sự kiện với '+e.rfFalse+' báo nhầm. ET-hold phát hiện thêm sự kiện nhưng cũng báo nhầm nhiều hơn.'],
+ ['Dải 90% có ý nghĩa gì?','Lấy phân vị 90% của sai số tuyệt đối trên người xác thực. Cộng và trừ giá trị này vào dự báo để tạo dải. Nhãn phanh ở thời điểm đích chỉ dùng khi đánh giá.','Độ phủ chung đạt '+pct(c.hits,c.n,2)+', riêng mốc phanh đạt '+pct(c.brakeHits,c.brakeN,2)+'. Một sự kiện có thể kéo dài nhiều mốc. Chưa thể suy rộng sang xe mới.']
+ ][i]
+ const sources=['qmv1 · audit/sessions.csv và lessons/braking.json','qmv1 · forecast/predictions.parquet','qmv1 · forecast/summary.csv','qm21 · recognition/metrics.csv và qmv1 · recognition/metrics.csv','qm21 · bands/coverage.csv và bands/by_label.csv']
+ show(qa[0],'<p>'+qa[1]+'</p><p>'+qa[2]+'</p><p class="detail">Nguồn kiểm chứng · '+sources[i]+'</p><p class="detail">Q-Motion V1 · Mariana Fernandes và cộng sự · CC BY-NC 4.0 · DOI 10.17632/p5376m6xfc.1. Tín hiệu đã được lọc và đồng bộ.</p>')
+}
+$('next').onclick=()=>go(pos+1)
+$('back').onclick=()=>{go(pos-1);if(!pos)$('next').focus()}
+$('agenda').onclick=agenda;$('speak').onclick=notes;$('explain').onclick=explain
+$('close').onclick=()=>$('popup').close()
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{show('Mở toàn màn hình','<p>Trình duyệt đang chặn chế độ này. Dùng phím F11 trên máy tính để trình chiếu.</p>')}
+}
+document.addEventListener('fullscreenchange',()=>{
+ const txt=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình'
+ $('full').title=txt;$('full').setAttribute('aria-label',txt)
+})
+document.addEventListener('keydown',ev=>{
+ if($('popup').open||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.repeat)return
+ if(['ArrowRight','ArrowLeft'].includes(ev.key)){
+  ev.preventDefault();go(pos+(ev.key==='ArrowRight'?1:-1))
+ }
+})
+matchMedia('(max-width:720px)').addEventListener('change',render)
+render()
+</script>
+</body>
+</html>

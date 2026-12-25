@@ -1,0 +1,103 @@
+{
+  "base": "qmv1",
+  "config": {
+    "batch": 128,
+    "epochs": 60,
+    "hidden": 16,
+    "lr": 0.001,
+    "min_delta": 1e-06,
+    "patience": 10,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "train_stride": 5
+  },
+  "device": "cuda",
+  "exploratory": true,
+  "h": [
+    5,
+    10,
+    20
+  ],
+  "history": 50,
+  "model": "GRU-6",
+  "plan_sha": "28f05da43011477cd480d7bf0bf6d51b5b97ec49a0ecc3452cc22eda14fb1464",
+  "reference_sha": "63ffd397d0b7665977cc568e946d5445ef26a4a5607fe376c8f36a32ad8f92a7",
+  "score": "Unweighted mean of three validation RMSEs, per fold and seed",
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "source": "5bd8296f4ddbff579c5527310f47bb456e040e4184331633468577159c4ebd82",
+  "split": {
+    "1": {
+      "test": [
+        "D1"
+      ],
+      "train": [
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "validation": [
+        "D2"
+      ]
+    },
+    "2": {
+      "test": [
+        "D2"
+      ],
+      "train": [
+        "D1",
+        "D4",
+        "D5"
+      ],
+      "validation": [
+        "D3"
+      ]
+    },
+    "3": {
+      "test": [
+        "D3"
+      ],
+      "train": [
+        "D1",
+        "D2",
+        "D5"
+      ],
+      "validation": [
+        "D4"
+      ]
+    },
+    "4": {
+      "test": [
+        "D4"
+      ],
+      "train": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "validation": [
+        "D5"
+      ]
+    },
+    "5": {
+      "test": [
+        "D5"
+      ],
+      "train": [
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "validation": [
+        "D1"
+      ]
+    }
+  },
+  "torch": "2.9.1+cu128"
+}
